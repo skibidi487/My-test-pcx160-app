@@ -321,7 +321,7 @@ html[data-m=show] #mplayer{background:rgba(255,255,255,.97);color:#111;border-co
 <div class="themebar"><b>สี</b><div id="sw" class="row" style="gap:8px"></div><label class="cust" title="เลือกสีเอง"><input type="color" id="cc" value="#39ff14"><span>เลือกเอง</span></label></div>
 
 <div class="card"><h2>🅿️ จุดจอดรถ</h2><div id="hp-v" class="mu"></div>
-<div class="row" style="margin-top:10px"><a id="hp-nav" class="tb" target="_blank" rel="noopener" href="#">นำทางไปที่รถ</a><button class="g" id="hp-go">ไปหน้าปักหมุด</button></div></div>
+<div class="row" style="margin-top:10px"><a id="hp-nav" class="tb" target="_blank" rel="noopener" href="#">นำทางไปที่รถ</a><button class="g" id="hp-wk">🧭 ดูทางเดิน</button><button class="g" id="hp-go">ไปหน้าปักหมุด</button></div></div>
 
 <div class="card"><h2>เลขไมล์ปัจจุบัน</h2>
 <div class="row"><input id="odo" type="number" inputmode="decimal" placeholder="กม."><button id="odoSave">บันทึก</button></div></div>
@@ -401,9 +401,15 @@ html[data-m=show] #mplayer{background:rgba(255,255,255,.97);color:#111;border-co
 <div class="row" style="margin-top:12px"><input id="pk-n" placeholder="โน้ต เช่น ชั้น 3 เสา B12"><label class="tb" style="cursor:pointer">📷 ถ่ายรูปเสา<input type="file" id="pk-f" accept="image/*" capture="environment" hidden></label></div>
 <div class="row" style="margin-top:10px"><button id="pk-save" style="flex:1">Save Parking Spot</button><a id="pk-nav" class="tb" target="_blank" rel="noopener" href="#">Navigate via Google Maps</a></div>
 <div class="mu" style="margin-top:8px">GPS ใช้ไม่ได้? ใน Google Maps กดค้างที่จุดจอด แล้วคัดลอกพิกัดมาวาง</div><div class="row" style="margin-top:8px"><input id="pk-m" placeholder="วางพิกัดเอง เช่น 12.68,101.28"><button class="g" id="pk-mb">ใช้พิกัดนี้</button></div>
-<div class="row" style="margin-top:8px"><button class="g" id="pk-d">📏 ห่างจากรถเท่าไร</button><button class="g" id="pk-c">ล้างจุดจอด</button></div>
+<div class="row" style="margin-top:8px"><button class="g" id="pk-d">🧭 ดูทางเดินไปรถ</button><button class="g" id="pk-c">ล้างจุดจอด</button></div>
 <div class="mu" id="pk-st" style="margin-top:8px"></div><div class="mu" id="pk-perm"></div>
 <div class="mu" style="margin-top:4px">ในอาคารจอดรถ GPS อาจคลาด 10-20 เมตร จดชั้น/เสาหรือถ่ายรูปไว้ช่วยได้มาก</div></div>
+<div class="card" id="wk" hidden><h2>🧭 เดินไปที่รถ</h2>
+<svg id="wk-s" viewBox="-150 -150 300 300" style="width:100%;max-width:340px;display:block;margin:0 auto"></svg>
+<div class="big" id="wk-d" style="text-align:center">กำลังหาตำแหน่ง...</div>
+<div class="mu" id="wk-i" style="text-align:center;margin-top:4px"></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="g" id="wk-c">เปิดเข็มทิศ</button><button class="g" id="wk-x">ปิด</button></div>
+<div class="mu" style="text-align:center;margin-top:8px">ไม่ใช่แผนที่ถนน แต่เป็นเรดาร์ชี้ทิศไปหาจุดจอด ลูกศรจะหมุนตามทิศที่คุณหันหน้า (ต้องเปิดเข็มทิศ) ถ้าไม่มีเข็มทิศ ด้านบนคือทิศเหนือ</div></div>
 <div class="card"><h2>จุดเช็กอินสายไบค์</h2>
 <div class="row"><input id="s-n" placeholder="ชื่อสถานที่"><input id="s-l" placeholder="พิกัด เช่น 12.68,101.28"></div>
 <div class="row" style="margin-top:8px"><input id="s-t" placeholder="โน้ต (ไม่ใส่ก็ได้)"><button id="s-a">เพิ่มจุด</button></div>
@@ -626,7 +632,7 @@ try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).the
 $('pk-mb').onclick=()=>{const m=$('pk-m').value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(!m){$('pk-st').textContent='รูปแบบพิกัดไม่ถูกต้อง เช่น 12.68,101.28';return}pkSet(+m[1],+m[2],null);$('pk-m').value=''};
 $('pk-n').oninput=e=>{if(PK){PK.n=e.target.value.trim();SS('pcx-park',PK);pkR()}};
 $('pk-c').onclick=()=>{PK=null;PKI=null;try{localStorage.removeItem('pcx-park');localStorage.removeItem('pcx-park-img')}catch(e){}$('pk-st').textContent='';pkR()};
-$('pk-d').onclick=()=>loc(pkR);
+
 $('pk-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,640/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);PKI=c.toDataURL('image/jpeg',.7);try{localStorage.setItem('pcx-park-img',PKI)}catch(x){}pkR()};i.src=r.result};r.readAsDataURL(f)};
 $('hp-go').onclick=()=>go('spots');
 pkR();setInterval(pkR,3e4);
@@ -753,4 +759,38 @@ $('bk-s').onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k
  const b=new Blob([JSON.stringify(o)],{type:'application/json'});gdl().then(d=>{if(!d){$('bk-m').textContent='บันทึกไฟล์ใช้ไม่ได้ในมุมมองนี้';return}d.save({filename:'pcx160-backup.json',data:b}).then(()=>$('bk-m').textContent='บันทึกแล้ว',e=>$('bk-m').textContent=e&&e.code==='declined'?'ยกเลิก':'บันทึกไม่สำเร็จ')}).catch(()=>$('bk-m').textContent='บันทึกไฟล์ใช้ไม่ได้')};
 $('bk-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);let n=0;for(const[k,v]of Object.entries(o))if(/^pcx[\w-]*$/.test(k)&&typeof v==='string'){localStorage.setItem(k,v);n++}$('bk-m').textContent='นำเข้า '+n+' รายการ กำลังโหลดใหม่...';setTimeout(()=>location.reload(),700)}catch(x){$('bk-m').textContent='ไฟล์ไม่ถูกต้อง'}};r.readAsText(f)};
 R();setInterval(R2,6e4);
+
+/* ===== WALK TO CAR RADAR ===== */
+let wkW=null,wkH=null,wkSrc='',wkP=null,wkTr=[],wkLn=false;
+const DIRS=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
+function wkOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=(360-e.alpha)%360;if(h!=null){wkH=h;wkSrc='เข็มทิศ';wkDraw()}}
+function wkComp(ask){if(typeof DeviceOrientationEvent==='undefined'){$('wk-c').textContent='เครื่องไม่มีเข็มทิศ';return}
+ const on=()=>{if(wkLn)return;wkLn=true;addEventListener('deviceorientationabsolute',wkOri);addEventListener('deviceorientation',wkOri)};
+ if(ask&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){on();$('wk-c').textContent='เข็มทิศเปิดแล้ว'}else $('wk-c').textContent='ไม่ได้รับอนุญาตเข็มทิศ'}).catch(()=>{$('wk-c').textContent='เปิดเข็มทิศไม่ได้'})}
+ else if(!DeviceOrientationEvent.requestPermission){on();if(ask)$('wk-c').textContent='เข็มทิศเปิดแล้ว'}}
+function wkOpen(){if(!PK){$('pk-st').textContent='ยังไม่ได้ปักหมุดจุดจอด กดปุ่ม Save Parking Spot ก่อน';return}
+ $('wk').hidden=false;setTimeout(()=>$('wk').scrollIntoView({behavior:'smooth',block:'center'}),50);wkComp(false);
+ if(wkW==null){if(!navigator.geolocation){$('wk-d').textContent='เบราว์เซอร์ไม่รองรับ GPS';return}
+  wkW=navigator.geolocation.watchPosition(p=>{wkP=p.coords;ME=[wkP.latitude,wkP.longitude];wkTr.push([wkP.latitude,wkP.longitude]);if(wkTr.length>40)wkTr.shift();if(wkH==null||wkSrc==='ทิศที่เดิน'){if(wkP.heading!=null&&!isNaN(wkP.heading)&&wkP.speed>.6){wkH=wkP.heading;wkSrc='ทิศที่เดิน'}}wkDraw()},
+   e=>{$('wk-d').textContent=e.code===1?'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง':'จับ GPS ไม่ได้';$('wk-i').textContent='ลองวางพิกัดตัวเองด้านบน หรือเปิด GPS แล้วกดใหม่'},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
+ wkDraw()}
+function wkClose(){if(wkW!=null){navigator.geolocation.clearWatch(wkW);wkW=null}removeEventListener('deviceorientationabsolute',wkOri);removeEventListener('deviceorientation',wkOri);wkLn=false;wkTr=[];$('wk').hidden=true}
+function wkDraw(){if($('wk').hidden)return;const s=$('wk-s'),rg=rgbc(),A=`rgb(${rg})`;
+ if(!wkP||!PK){s.innerHTML=`<circle r="120" fill="none" stroke="${A}" opacity=".3"/><text y="6" text-anchor="middle" fill="currentColor" font-size="14" opacity=".7">กำลังหาตำแหน่ง...</text>`;return}
+ const la0=wkP.latitude,lo0=wkP.longitude,M=(la,lo)=>[(lo-lo0)*Math.cos(la0*Math.PI/180)*111320,(la-la0)*110540],[ec,nc]=M(PK.la,PK.lo),d=Math.hypot(ec,nc),br=(Math.atan2(ec,nc)*180/Math.PI+360)%360,h=wkH==null?0:wkH,hr=h*Math.PI/180,
+ sc=(e,n)=>[e*Math.cos(hr)-n*Math.sin(hr),-(e*Math.sin(hr)+n*Math.cos(hr))],NR=[20,50,100,200,500,1000,2000,5000,10000,50000],R=NR.find(x=>x>=d*1.15)||NR[NR.length-1],k=120/R,
+ rel=((br-h)%360+360)%360,th=rel*Math.PI/180,cl2=d>R?R/d:1,cx=Math.sin(th)*d*k*cl2,cy=-Math.cos(th)*d*k*cl2;
+ let o=`<circle r="120" fill="rgba(255,255,255,.03)" stroke="${A}" stroke-opacity=".5"/><circle r="60" fill="none" stroke="${A}" stroke-opacity=".25" stroke-dasharray="4 4"/><line x1="-120" y1="0" x2="120" y2="0" stroke="${A}" stroke-opacity=".12"/><line x1="0" y1="-120" x2="0" y2="120" stroke="${A}" stroke-opacity=".12"/>
+ <text x="4" y="-62" font-size="10" fill="currentColor" opacity=".55">${R/2>=1000?R/2000+' กม.':R/2+' ม.'}</text><text x="4" y="-122" font-size="10" fill="currentColor" opacity=".55">${R>=1000?R/1000+' กม.':R+' ม.'}</text>`;
+ const na=-hr;o+=`<g transform="translate(${Math.sin(na)*134},${-Math.cos(na)*134})"><circle r="11" fill="#c0392b"/><text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">N</text></g>`;
+ if(wkTr.length>1){o+=`<polyline fill="none" stroke="${A}" stroke-opacity=".5" stroke-dasharray="2 5" stroke-width="2" points="${wkTr.map(([la,lo])=>{const[e,n]=M(la,lo),[x,y]=sc(e,n);return Math.max(-118,Math.min(118,x*k))+','+Math.max(-118,Math.min(118,y*k))}).join(' ')}"/>`}
+ if(d>8){const L=Math.min(86,Math.max(34,d*k*cl2)),ax=Math.sin(th)*L,ay=-Math.cos(th)*L;o+=`<line x1="0" y1="0" x2="${ax}" y2="${ay}" stroke="${A}" stroke-width="5" stroke-linecap="round" opacity=".9"/><polygon points="0,-12 9,6 -9,6" fill="${A}" transform="translate(${ax},${ay}) rotate(${rel})"/>`}
+ o+=`<circle cx="${cx}" cy="${cy}" r="17" fill="${A}" opacity=".22"><animate attributeName="r" values="14;24;14" dur="1.8s" repeatCount="indefinite"/></circle><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="22">🏍️</text>
+ <path d="M0,0 L-16,-26 A30,30 0 0 1 16,-26 Z" fill="${A}" opacity=".25"/><circle r="7" fill="#fff" stroke="${A}" stroke-width="3"/>`;
+ s.innerHTML=o;
+ const ds=d<1000?Math.round(d)+' ม.':(d/1000).toFixed(1)+' กม.',mn=Math.max(1,Math.round(d/80));
+ if(d<8){$('wk-d').innerHTML='🎉 ถึงรถแล้ว';$('wk-i').textContent='ห่างไม่ถึง 8 เมตร ถ้ามองไม่เห็นรถ ดูโน้ตชั้น/เสาที่จดไว้'}
+ else{let w;if(wkH!=null){const r=rel>180?rel-360:rel,a=Math.abs(r);w=a<20?'เดินตรงไป':a<70?(r>0?'เฉียงขวา':'เฉียงซ้าย'):a<110?(r>0?'เลี้ยวขวา':'เลี้ยวซ้าย'):a<160?(r>0?'เลี้ยวขวาย้อนกลับ':'เลี้ยวซ้ายย้อนกลับ'):'กลับตัว'}else w='ไปทาง'+DIRS[Math.round(br/45)%8];
+  $('wk-d').innerHTML=`${ds} <span class="mu">· ${w}</span>`;$('wk-i').textContent=`ประมาณ ${mn} นาทีเดิน · ทิศ${DIRS[Math.round(br/45)%8]} · ${wkH==null?'ด้านบน=ทิศเหนือ (ยังไม่มีเข็มทิศ)':'ด้านบน=ทิศที่คุณหันหน้า ('+wkSrc+')'}${wkP.accuracy?' · GPS ±'+Math.round(wkP.accuracy)+' ม.':''}`}}
+$('pk-d').onclick=wkOpen;$('wk-x').onclick=wkClose;$('wk-c').onclick=()=>wkComp(true);$('hp-wk').onclick=()=>{go('spots');wkOpen()};
 </script></body></html>
