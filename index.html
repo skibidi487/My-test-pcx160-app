@@ -335,6 +335,23 @@ html[data-t] .lmb button{width:38px;height:38px;padding:0;border-radius:10px;cli
 #sp-w{transform-origin:center}#sp-w.mir{transform:scaleX(-1)}#sp-w.flip{transform:rotate(180deg)}
 #sp-v{font-family:Orbitron,Kanit,sans-serif;font-weight:900;font-size:min(36vw,32vh);line-height:1;text-align:center;color:var(--g);text-shadow:0 0 30px rgba(var(--rgb),.55);font-variant-numeric:tabular-nums}
 .sp-t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.sp-t>div{background:rgba(255,255,255,.06);border-radius:14px;padding:8px 4px;text-align:center}.sp-t b{font-size:22px;font-variant-numeric:tabular-nums}
+
+.sec{font-size:12px;letter-spacing:2px;color:var(--mu);font-weight:600;margin:20px 6px 8px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--rgb),.4),transparent)}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details.card>summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.card>summary h2{margin:0}details.card[open]>summary{margin-bottom:12px}
+details>summary::after{content:"▾";color:var(--mu);font-size:16px;transition:transform .2s;flex:none}
+details[open]>summary::after{transform:rotate(180deg)}
+details.sub{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+details.sub[open]>summary{margin-bottom:6px}
+html[data-m=show] details.sub{border-color:rgba(0,0,0,.08)}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qg .pit{padding:12px 2px 10px;font-size:12px;width:100%}.qg .pit span{font-size:28px}.qg .pit small{font-size:10px}
+html[data-t] button.pit{border-radius:16px;clip-path:none;box-shadow:none;font-style:normal;font-weight:700;background:rgba(255,255,255,.06);color:var(--tx);border:1px solid rgba(255,255,255,.12)}
+html[data-m=show][data-t] button.pit{background:#f2f4f6;border-color:rgba(0,0,0,.08)}
+.qg .pn{font-size:11px}
 </style></head><body>
 <div id="snow"></div><div class="stripes"></div><div class="top"><h1 class="logo">PCX<b>160</b></h1><button class="tb" id="mode" style="margin-left:auto">☀ Showroom</button></div>
 
@@ -349,49 +366,44 @@ html[data-t] .lmb button{width:38px;height:38px;padding:0;border-radius:10px;cli
 
 <div class="ticks"></div>
 <div class="card" id="sum"></div>
-<div class="card" id="spc"><h2>🏁 หน้าปัด GPS</h2><div class="mu" id="sp-sum" style="margin-bottom:10px"></div><button id="sp-open" style="width:100%;font-size:17px;padding:14px">เปิดโหมดหน้าปัด / HUD</button></div>
-<div class="card" id="pit"><h2>🚨 Pitstop ด่วน</h2><div class="pit-g"><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>⛽</span>ปั๊มน้ำมัน<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>🔧</span>ร้านปะยาง<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>🏍️</span>ศูนย์ Honda<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div></div>
-<div class="row" style="margin-top:10px;justify-content:space-between"><button class="g" id="pit-l">📍 อัปเดตตำแหน่ง</button><span class="mu" id="pit-s"></span></div>
-<div class="row" style="margin-top:10px;gap:6px"><span class="mu">ฉุกเฉิน</span><a class="tb" href="tel:191">191 ตำรวจ</a><a class="tb" href="tel:1669">1669 การแพทย์</a><a class="tb" href="tel:1193">1193 ตำรวจทางหลวง</a></div>
-<div class="mu" style="margin-top:8px">กดปุ่มใหญ่เพื่อเปิด Google Maps แสดงร้านใกล้คุณ กด "นำทางเลย" เพื่อให้เริ่มวางเส้นทางไปยังผลลัพธ์แรก</div></div>
-<div class="card" id="pre"><h2>🧳 Pre-Ride & Weather</h2>
-<div class="row"><input id="wx-d" placeholder="ปลายทาง เช่น เขาใหญ่ พัทยา"><button id="wx-b">เช็กปลายทาง</button></div>
-<div class="row" style="margin-top:8px"><button class="g" id="wx-m">📍 ที่ฉันอยู่ตอนนี้</button><span class="mu" id="wx-s"></span></div>
-<div id="wx-r" style="margin-top:12px"></div>
-<h2 style="margin:16px 0 8px">เช็กลิสต์ก่อนออกทริป <span class="mu" id="ck-p" style="font-weight:400"></span></h2>
-<div class="bar" style="margin:0 0 6px"><i id="ck-b" style="width:0"></i></div>
-<div id="ck-l"></div>
-<button class="g" id="ck-r" style="margin-top:8px">เริ่มทริปใหม่ (ล้างเครื่องหมาย)</button></div>
 <div id="lights" class="xm"></div>
-<div class="themebar"><b>ฉากหลัง</b><div id="scb" class="row" style="gap:6px"></div></div>
-<div class="themebar"><b>สไตล์</b><div id="st" class="row" style="gap:6px"></div></div>
-<div class="themebar"><b>สี</b><div id="sw" class="row" style="gap:8px"></div><label class="cust" title="เลือกสีเอง"><input type="color" id="cc" value="#39ff14"><span>เลือกเอง</span></label></div>
-
+<div class="sec">ทางลัด</div><div class="card" id="quick"><h2>⚡ ทางลัด</h2>
+<div class="qg"><div class="pt"><button class="pit" id="sp-open"><span>🏁</span>หน้าปัด GPS<small>HUD · Trip</small></button><div class="pn" id="sp-sum" style="color:var(--mu)"></div></div>
+<div id="pit" style="display:contents"><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>⛽</span>ปั๊มน้ำมัน<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>🔧</span>ร้านปะยาง<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div><div class="pt"><a class="pit" target="_blank" rel="noopener" href="#"><span>🏍️</span>ศูนย์ Honda<small>ใกล้ฉัน</small></a><a class="pn" target="_blank" rel="noopener" href="#">นำทางเลย →</a></div></div></div>
+<details class="sub" data-k="more"><summary>เบอร์ฉุกเฉิน & ตำแหน่งค้นหา</summary>
+<div class="row" style="margin:10px 0;justify-content:space-between"><button class="g" id="pit-l">📍 อัปเดตตำแหน่ง</button><span class="mu" id="pit-s"></span></div>
+<div class="row" style="gap:6px"><span class="mu">ฉุกเฉิน</span><a class="tb" href="tel:191">191 ตำรวจ</a><a class="tb" href="tel:1669">1669 การแพทย์</a><a class="tb" href="tel:1193">1193 ตำรวจทางหลวง</a></div>
+<div class="mu" style="margin-top:8px">ปุ่มใหญ่เปิดผลการค้นหาใน Google Maps ส่วน "นำทางเลย" ให้เริ่มวางเส้นทางไปผลลัพธ์แรก</div></details></div>
 <div class="card"><h2>🅿️ จุดจอดรถ</h2><div id="hp-v" class="mu"></div>
 <div class="row" style="margin-top:10px"><a id="hp-nav" class="tb" target="_blank" rel="noopener" href="#">นำทางไปที่รถ</a><button class="g" id="hp-wk">🧭 ดูทางเดิน</button><button class="g" id="hp-go">ไปหน้าปักหมุด</button></div></div>
-
-<div class="card"><h2>เลขไมล์ปัจจุบัน</h2>
+<div class="sec">ดูแลรถ</div><div class="card"><h2>เลขไมล์ปัจจุบัน</h2>
 <div class="row"><input id="odo" type="number" inputmode="decimal" placeholder="กม."><button id="odoSave">บันทึก</button></div></div>
-
-<div class="card"><h2>เตือนลมยาง</h2>
+<details class="card" data-k="tp" open><summary><h2>เตือนลมยาง</h2></summary>
 <div class="psi"><div><div class="mu">ล้อหน้า</div><div class="big">29</div><div class="mu">psi</div></div><div><div class="mu">ล้อหลัง</div><div class="big">33</div><div class="mu">psi</div></div></div>
 <div id="tt" class="big" style="margin-top:14px"></div>
 <div class="bar"><i id="tb"></i></div>
-<button id="tr">เติมลมแล้ว รีเซ็ต 14 วัน</button></div>
-
-<div class="card"><h2>ระยะอะไหล่</h2><div id="mt"></div><div id="mt2"></div>
-<div class="mu" style="margin:4px 0 6px">เพิ่มรายการอื่น ตั้งระยะตามคู่มือเล่มรถของคุณ</div>
+<button id="tr">เติมลมแล้ว รีเซ็ต 14 วัน</button></details>
+<details class="card" data-k="mt" open><summary><h2>ระยะอะไหล่</h2></summary><div id="mt"></div><div id="mt2"></div>
+<details class="sub" data-k="mx"><summary>＋ เพิ่มรายการบำรุงรักษาอื่น</summary><div class="mu" style="margin:8px 0 6px">ตั้งระยะตามคู่มือเล่มรถของคุณ</div>
 <div class="row" id="mx-c" style="margin-bottom:8px"></div>
-<div class="row"><input id="mx-n" placeholder="ชื่อรายการ"><input id="mx-k" type="number" inputmode="numeric" placeholder="ทุกกี่ กม." style="max-width:110px"><button class="g" id="mx-a">เพิ่ม</button></div></div>
-
-<div class="card"><h2>เอกสารรถ & ต่ออายุ</h2><div id="dc-l"></div>
-<div class="row" id="dc-c" style="margin-top:10px"></div></div>
-
-<div class="card"><h2>อัตราสิ้นเปลือง</h2>
+<div class="row"><input id="mx-n" placeholder="ชื่อรายการ"><input id="mx-k" type="number" inputmode="numeric" placeholder="ทุกกี่ กม." style="max-width:110px"><button class="g" id="mx-a">เพิ่ม</button></div></details></details>
+<details class="card" data-k="dc"><summary><h2>เอกสารรถ & ต่ออายุ</h2></summary><div id="dc-l"></div>
+<div class="row" id="dc-c" style="margin-top:10px"></div></details>
+<details class="card" data-k="fu"><summary><h2>อัตราสิ้นเปลือง</h2></summary>
 <div class="row"><input id="fo" type="number" inputmode="decimal" placeholder="เลขไมล์ (กม.)"><input id="fl" type="number" inputmode="decimal" step="0.01" placeholder="ลิตรที่เติม"><button id="fa">เพิ่ม</button></div>
 <div class="mu" style="margin:8px 0">เติมเต็มถังทุกครั้ง: กม./ลิตร = ระยะจากครั้งก่อน ÷ ลิตรครั้งนี้</div>
-<div id="fv" class="big"></div><table id="ft"></table></div>
-
+<div id="fv" class="big"></div><table id="ft"></table></details>
+<div class="sec">ก่อนออกทริป</div><details class="card" id="pre" data-k="pre"><summary><h2>🧳 ก่อนออกทริป & อากาศ</h2></summary>
+<div class="row"><input id="wx-d" placeholder="ปลายทาง เช่น เขาใหญ่ พัทยา"><button id="wx-b">เช็กอากาศ</button></div>
+<div class="row" style="margin-top:8px"><button class="g" id="wx-m">📍 ที่ฉันอยู่ตอนนี้</button><span class="mu" id="wx-s"></span></div>
+<div id="wx-r" style="margin-top:12px"></div>
+<details class="sub" data-k="ck"><summary><span><b>✅ เช็กลิสต์ก่อนออกทริป</b> <span class="mu" id="ck-p"></span></span></summary>
+<div class="bar" style="margin:10px 0 6px"><i id="ck-b" style="width:0"></i></div><div id="ck-l"></div>
+<button class="g" id="ck-r" style="margin-top:8px">เริ่มทริปใหม่ (ล้างเครื่องหมาย)</button></details></details>
+<div class="sec">ปรับแต่ง</div><details class="card" data-k="app"><summary><h2>🎨 ปรับแต่งหน้าตา</h2></summary>
+<div class="opt"><b>ฉากหลังรถ</b><div id="scb" class="row" style="gap:6px"></div></div>
+<div class="opt"><b>สไตล์</b><div id="st" class="row" style="gap:6px"></div></div>
+<div class="opt"><b>สี</b><div id="sw" class="row" style="gap:8px"></div><label class="cust" title="เลือกสีเอง" style="margin-top:8px"><input type="color" id="cc" value="#39ff14"><span>เลือกเอง</span></label></div></details>
 </section>
 
 <section class="pg" id="p-show">
@@ -428,18 +440,18 @@ html[data-t] .lmb button{width:38px;height:38px;padding:0;border-radius:10px;cli
 <div class="card"><h2>My Garage</h2>
 <div class="pf"><img id="gp" alt=""><div class="mu" id="gph">ยังไม่มีรูป</div></div>
 <div class="row" style="margin-top:10px"><label class="tb" style="cursor:pointer">📷 อัปโหลดรูปคู่รถ<input type="file" id="gf" accept="image/*" hidden></label></div></div>
-<div class="card"><h2>เหรียญรางวัล</h2><div id="ach"></div></div>
-<div class="card"><h2>การ์ดรถของฉัน</h2>
+<details class="card" data-k="ach" open><summary><h2>เหรียญรางวัล</h2></summary><div id="ach"></div></details>
+<details class="card" data-k="cardg"><summary><h2>การ์ดรถของฉัน</h2></summary>
 <div class="row"><input id="g-n" placeholder="ชื่อรถ" value="PCX160"><input id="g-y" placeholder="ปีรถ" inputmode="numeric"></div>
 <div class="row" style="margin-top:8px"><input id="g-c" placeholder="สีรถ" value="เขียว"><input id="g-a" placeholder="ฉายา"></div>
 <canvas id="cardc" width="600" height="840" style="width:100%;max-width:340px;display:block;margin:12px auto"></canvas>
-<button id="cdl">บันทึกการ์ดเป็นรูป</button> <span class="mu" id="cdm"></span></div>
-<div class="card"><h2>ค่าใช้จ่ายรถ</h2><div id="ex-s"></div>
+<button id="cdl">บันทึกการ์ดเป็นรูป</button> <span class="mu" id="cdm"></span></details>
+<details class="card" data-k="exp" open><summary><h2>ค่าใช้จ่ายรถ</h2></summary><div id="ex-s"></div>
 <div class="row" id="ex-c" style="margin:10px 0"></div>
 <div class="row"><input id="ex-a" type="number" inputmode="decimal" placeholder="จำนวนเงิน (บาท)"><input id="ex-n" placeholder="โน้ต"><button id="ex-b">เพิ่ม</button></div>
-<div id="ex-l" style="margin-top:8px"></div></div>
-<div class="card"><h2>สำรองข้อมูล</h2><div class="mu" style="margin-bottom:10px">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ บันทึกเป็นไฟล์ไว้ก่อน เปลี่ยนเครื่องแล้วนำเข้าได้</div>
-<div class="row"><button id="bk-s">บันทึกไฟล์สำรอง</button><label class="tb" style="cursor:pointer">นำเข้าไฟล์สำรอง<input type="file" id="bk-f" accept=".json,application/json" hidden></label></div><div class="mu" id="bk-m" style="margin-top:8px"></div></div>
+<div id="ex-l" style="margin-top:8px"></div></details>
+<details class="card" data-k="bk"><summary><h2>สำรองข้อมูล</h2></summary><div class="mu" style="margin-bottom:10px">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ บันทึกเป็นไฟล์ไว้ก่อน เปลี่ยนเครื่องแล้วนำเข้าได้</div>
+<div class="row"><button id="bk-s">บันทึกไฟล์สำรอง</button><label class="tb" style="cursor:pointer">นำเข้าไฟล์สำรอง<input type="file" id="bk-f" accept=".json,application/json" hidden></label></div><div class="mu" id="bk-m" style="margin-top:8px"></div></details>
 </section>
 
 <section class="pg" id="p-spots">
@@ -970,7 +982,7 @@ const _pkR2=pkR;pkR=function(){_pkR2();lmUpd()};
 let TR=LS('pcx-trip',{a:0,b:0,top:0,mt:0}),SPD={prev:null,v:0,un:null,mode:0,wl:null,sv:0};
 const f1=n=>(n).toFixed(1),hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function spR(){$('sp-v').textContent=Math.round(SPD.v);$('sp-top').textContent=Math.round(TR.top);$('sp-a').textContent=f1(TR.a);$('sp-b').textContent=f1(TR.b);$('sp-t').textContent=hms(TR.mt);$('sp-av').textContent=TR.mt>5?Math.round(TR.a/(TR.mt/3600)):0;
- $('sp-sum').textContent=`Trip A ${f1(TR.a)} กม. · Trip B ${f1(TR.b)} กม. · TOP ${Math.round(TR.top)} km/h`}
+ $('sp-sum').textContent=`Trip A ${f1(TR.a)} กม.`}
 function spOn(p,e){if(!p){$('sp-g').textContent=e&&e.code===1?'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง':'จับ GPS ไม่ได้';return}
  const c=p.coords,t=p.timestamp,pr=SPD.prev;let v=null;
  if(c.speed!=null&&!isNaN(c.speed))v=c.speed;else if(pr){const dt=(t-pr.t)/1000;if(dt>.3&&dt<15){v=hv(pr.la,pr.lo,c.latitude,c.longitude)*1000/dt;v=SPD.sv?SPD.sv*.5+v*.5:v}}
@@ -984,4 +996,6 @@ $('sp-m').onclick=()=>{SPD.mode=(SPD.mode+1)%3;const w=$('sp-w');w.className=[''
 $('sp-ra').onclick=()=>{TR.a=0;TR.top=0;TR.mt=0;SS('pcx-trip',TR);spR()};$('sp-rb').onclick=()=>{TR.b=0;SS('pcx-trip',TR);spR()};
 $('sp-wl').onclick=async()=>{try{if(SPD.wl){await SPD.wl.release();SPD.wl=null;$('sp-wl').textContent='🔆 ค้างหน้าจอ'}else{SPD.wl=await navigator.wakeLock.request('screen');$('sp-wl').textContent='🔆 ค้างอยู่ (กดปิด)'}}catch(e){$('sp-wl').textContent='ค้างหน้าจอไม่ได้'}};
 spR();
+
+const DT=LS('pcx-det',{});document.querySelectorAll('details[data-k]').forEach(d=>{const k=d.dataset.k;if(k in DT)d.open=DT[k];d.addEventListener('toggle',e=>{if(e.target===d){DT[k]=d.open;SS('pcx-det',DT)}})});
 </script></body></html>
