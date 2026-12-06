@@ -373,6 +373,77 @@ html[data-m=show] .seg{background:rgba(0,0,0,.06)}
 .pg.on>*:nth-child(2){animation-delay:.04s}.pg.on>*:nth-child(3){animation-delay:.08s}.pg.on>*:nth-child(4){animation-delay:.12s}.pg.on>*:nth-child(5){animation-delay:.16s}.pg.on>*:nth-child(6){animation-delay:.2s}
 .sec{margin-top:22px}
 .card{transition:box-shadow .25s,border-color .25s,transform .25s}
+
+/* ambient shift light */
+#spd{--zc:46,220,170}#spd[data-z=cru]{--zc:255,170,30}#spd[data-z=red]{--zc:255,40,40}
+#spd::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 5px rgba(var(--zc),.9),inset 0 0 100px rgba(var(--zc),.45);transition:box-shadow .4s}
+#spd[data-z=red]::before{animation:redb .45s steps(2) infinite}
+@keyframes redb{50%{opacity:.12}}
+#spd[data-amb=off]::before{display:none}
+#spd:not([data-amb=off]) #sp-v{color:rgb(var(--zc));text-shadow:0 0 34px rgba(var(--zc),.6)}
+#sp-led{position:absolute;left:14px;right:14px;top:calc(64px + env(safe-area-inset-top,0px));display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:12px}
+#sp-led i{border-radius:3px;background:rgba(255,255,255,.1);transition:background .12s,box-shadow .12s}
+#sp-led i.on{background:var(--lc);box-shadow:0 0 9px var(--lc)}
+#sp-led.blink{animation:redb .45s steps(2) infinite}
+#spd[data-amb=off] #sp-led{opacity:.35}
+
+/* ===== HUD v2 ===== */
+#spd{justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% 36%,rgba(var(--zc),.2),transparent 62%),repeating-linear-gradient(45deg,#050607 0 2px,#08090b 2px 4px)}
+#spd .sp-top{position:static;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.sg{font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px}.sg::before{content:"";width:10px;height:10px;border-radius:50%;background:#777}
+.sg[data-q=g]::before{background:#2edc8a;box-shadow:0 0 8px #2edc8a}.sg[data-q=a]::before{background:#ffb020;box-shadow:0 0 8px #ffb020}.sg[data-q=r]::before{background:#ff3b3b;box-shadow:0 0 8px #ff3b3b}
+#sp-w{width:100%;max-width:560px;margin:0 auto}
+.gw{position:relative;width:min(94vw,60vh,520px);margin:0 auto}.gw svg{width:100%;display:block}
+.gn{position:absolute;left:0;right:0;top:34%;text-align:center}
+#spd #sp-v{font-size:min(26vw,17vh,140px);margin:0;line-height:1}
+.gu{font-size:16px;color:var(--mu);letter-spacing:3px;margin-top:2px}
+#spd #sp-md{min-height:22px;font-size:13px;margin-bottom:2px}
+.sp-s{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.sp-s>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;text-align:center}
+.sp-s b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.2}.sp-s small{font-size:10px;color:var(--mu)}.sp-s .mu{font-size:10px;letter-spacing:1px}
+.sp-bar{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin-top:12px}
+html[data-t] .sp-bar button{height:56px;font-size:16px;border-radius:18px;padding:0;background:rgba(255,255,255,.08);color:var(--tx);border:1px solid rgba(255,255,255,.14);box-shadow:none;clip-path:none;font-style:normal}
+#sp-set{position:absolute;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;padding:14px;border-radius:20px;background:rgba(14,16,20,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:62vh;overflow:auto}
+#sp-set[hidden]{display:none}
+@media (orientation:landscape) and (max-height:540px){#spd #sp-w{max-width:none;display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:center}.gw{width:min(46vw,88vh)}#spd #sp-v{font-size:min(13vw,25vh)}.sp-s{grid-template-columns:1fr 1fr}}
+
+/* ===== HUD v3 (multi-layout) ===== */
+#sp-fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#spd>.sp-top,#spd>#sp-w,#spd>.sp-bar{position:relative;z-index:2}
+#sp-lays{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:68%}#sp-lays::-webkit-scrollbar{display:none}
+html[data-t] #sp-lays button{flex:none;padding:6px 11px;font-size:11px;letter-spacing:1px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mu);border:1px solid rgba(255,255,255,.1);box-shadow:none;clip-path:none;font-style:normal}
+html[data-t] #sp-lays button.on{background:rgb(var(--zc));color:#04100a;border-color:transparent;box-shadow:0 0 14px rgba(var(--zc),.6)}
+.L{display:none;animation:lin .5s cubic-bezier(.2,.8,.2,1) both}
+#spd[data-l=arc] .L-arc,#spd[data-l=bar] .L-bar,#spd[data-l=dash] .L-dash,#spd[data-l=ana] .L-ana,#spd[data-l=min] .L-min{display:block}
+@keyframes lin{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}}
+.bigv{font-family:Orbitron,Kanit,sans-serif;font-weight:900;line-height:1;color:rgb(var(--zc));text-shadow:0 0 30px rgba(var(--zc),.55);font-variant-numeric:tabular-nums;transition:color .3s,text-shadow .3s;text-align:center}
+#spd[data-amb=off] .bigv{color:var(--g);text-shadow:0 0 30px rgba(var(--rgb),.5)}
+.zl{min-height:20px;font-size:12px;font-weight:700;letter-spacing:2px;text-align:center;color:rgb(var(--zc))}
+.c{text-align:center;margin-top:8px}
+.L-arc .bigv{font-size:min(26vw,17vh,140px)}
+.L-bar{text-align:center;padding-top:2vh}.L-bar .bigv{font-size:min(44vw,30vh,270px)}
+.segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:26px;margin:14px 0 12px}
+.segs i{border-radius:4px;background:rgba(255,255,255,.08);transition:background .1s,box-shadow .1s,transform .1s}
+.segs i.on{background:var(--lc);box-shadow:0 0 10px var(--lc);transform:scaleY(1.08)}.segs i.pk{outline:2px solid #fff;outline-offset:1px}
+.L-dash .dsp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(var(--zc),.18),rgba(255,255,255,.04));border:1px solid rgba(var(--zc),.35);box-shadow:0 0 30px rgba(var(--zc),.15)}
+.L-dash .bigv{font-size:min(24vw,13vh,110px)}.L-dash #d-bar{height:14px;margin:10px 0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dgrid>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:9px 10px}
+.dgrid i{display:block;font-style:normal;font-size:11px;color:var(--mu)}.dgrid b{font-size:21px;font-variant-numeric:tabular-nums}.dgrid small{font-size:11px;color:var(--mu);margin-left:4px}
+.dq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dq a{text-align:center;text-decoration:none;color:var(--tx);padding:12px 4px;border-radius:14px;background:rgba(var(--zc),.14);border:1px solid rgba(var(--zc),.4);font-size:13px;font-weight:600}.dq a.off{opacity:.35;pointer-events:none}
+.L-ana{position:relative;text-align:center}.L-ana svg{width:min(92vw,50vh,480px);display:block;margin:0 auto}
+.L-ana .an{position:absolute;left:0;right:0;top:calc(min(92vw,50vh,480px)*.62)}.L-ana .bigv{font-size:min(15vw,8vh,70px)}
+.L-ana .sp-s{margin-top:calc(min(92vw,50vh,480px)*.2)}
+.L-min{text-align:center}.mw{position:relative;width:min(90vw,56vh,460px);margin:0 auto}.mw svg{width:100%;display:block}
+.mn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.L-min .bigv{font-size:min(46vw,28vh,230px)}
+.mst{display:flex;justify-content:center;gap:22px;margin-top:10px;color:var(--mu);font-size:14px}.mst b{color:var(--tx)}
+#spd{background:radial-gradient(ellipse at 50% 34%,rgba(var(--zc),.2),transparent 62%),radial-gradient(ellipse at 50% 120%,rgba(var(--zc),.14),transparent 60%),#030405}
+#spd::after{content:"";position:absolute;left:-30%;top:0;bottom:0;width:30%;pointer-events:none;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.05),transparent);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(0)}100%{transform:translateX(480%)}}
+@media (prefers-reduced-motion:reduce){#spd::after{display:none}}
+@media (orientation:landscape) and (max-height:540px){.L-dash{display:none}#spd[data-l=dash] .L-dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.L-dash .dgrid{grid-template-columns:1fr 1fr 1fr}.L-bar .bigv{font-size:min(28vw,40vh)}.L-min .bigv{font-size:min(22vw,34vh)}.mw{width:min(60vh,50vw)}.L-ana svg{width:min(70vh,50vw)}.L-ana .an{top:calc(min(70vh,50vw)*.62)}.L-ana .sp-s{margin-top:calc(min(70vh,50vw)*.2)}}
+.sp-s i{display:block;font-style:normal;font-size:10px;letter-spacing:1.5px;color:var(--mu)}
+html[data-t] #sp-lays button{padding:5px 9px;font-size:10.5px}
+#sp-lays{max-width:72%}
 </style></head><body>
 <div id="snow"></div><div class="stripes"></div><div class="top"><h1 class="logo">PCX<b>160</b></h1><button class="tb" id="mode" style="margin-left:auto">☀ Showroom</button></div>
 
@@ -526,11 +597,28 @@ html[data-m=show] .seg{background:rgba(0,0,0,.06)}
 <div class="row" style="margin-top:10px"><input id="wh-i" placeholder="เพิ่มภารกิจของคุณเอง"><button class="g" id="wh-a">เพิ่ม</button><button class="g" id="wh-x">รีเซ็ต</button></div></div>
 </section>
 <div id="mset" hidden><b>ตั้งค่าเพลย์ลิสต์ Spotify</b><div class="mu" style="margin-bottom:6px">วางลิงก์ playlist / album / เพลง จาก Spotify (Share → Copy link) ลิงก์เหล่านี้จะเล่นในหน้าเว็บ</div><div id="mset-r"></div><div class="row" style="margin-top:8px"><button id="mset-s">บันทึก</button><button class="g" id="mset-x">ปิด</button><span class="mu" id="mset-m"></span></div></div>
-<div id="spd" hidden><div class="sp-top"><button class="g" id="sp-x">✕ ปิด</button><span class="mu" id="sp-g">รอสัญญาณ GPS...</span><button class="g" id="sp-m">จอ: ปกติ</button></div>
-<div id="sp-w"><div id="sp-v">0</div><div class="mu" style="text-align:center;font-size:18px">km/h</div>
-<div class="sp-t"><div><div class="mu">TOP</div><b id="sp-top">0</b></div><div><div class="mu">TRIP A (กม.)</div><b id="sp-a">0.0</b></div><div><div class="mu">TRIP B (กม.)</div><b id="sp-b">0.0</b></div><div><div class="mu">เวลาวิ่งจริง</div><b id="sp-t">0:00:00</b></div><div><div class="mu">เฉลี่ย</div><b id="sp-av">0</b></div><div><div class="mu">GPS ±ม.</div><b id="sp-ac">-</b></div></div></div>
-<div class="row" style="justify-content:center;margin-top:12px"><button class="g" id="sp-ra">รีเซ็ต A</button><button class="g" id="sp-rb">รีเซ็ต B</button><button class="g" id="sp-wl">🔆 ค้างหน้าจอ</button></div>
-<div class="mu" style="text-align:center;margin-top:8px">ความเร็วจาก GPS อาจต่างจากไมล์รถเล็กน้อย โหมดสะท้อน = วางมือถือหงายบนคอนโซลให้สะท้อนบนกระจกชิลด์</div></div>
+<div id="spd" hidden data-l="arc"><canvas id="sp-fx"></canvas>
+<div class="sp-top"><span id="sp-g" class="sg">รอสัญญาณ GPS...</span><div id="sp-lays"></div></div>
+<div id="sp-w">
+<div class="L L-arc"><div class="gw"><svg id="sp-g2" viewBox="0 0 300 215"></svg><div class="gn"><div class="zl"></div><div class="bigv" data-f="v">0</div><div class="gu">km/h</div></div></div>
+<div class="sp-s"><div><i>TRIP A</i><b data-f="a">0</b><small>กม.</small></div><div><i>TRIP B</i><b data-f="b">0</b><small>กม.</small></div><div><i>TOP</i><b data-f="top">0</b><small>km/h</small></div><div><i>เวลาวิ่ง</i><b data-f="t">0</b><small> </small></div></div>
+<div class="mu c">เฉลี่ย <b data-f="av">0</b> km/h · GPS ±<b data-f="ac">-</b> ม.</div></div>
+<div class="L L-bar"><div class="zl"></div><div class="bigv" data-f="v">0</div><div class="gu">km/h</div><div id="b-bar" class="segs"></div>
+<div class="sp-s"><div><i>TRIP A</i><b data-f="a">0</b><small>กม.</small></div><div><i>TOP</i><b data-f="top">0</b><small>km/h</small></div><div><i>เวลาวิ่ง</i><b data-f="t">0</b><small> </small></div><div><i>เฉลี่ย</i><b data-f="av">0</b><small>km/h</small></div></div></div>
+<div class="L L-dash"><div class="dsp"><div><div class="zl"></div><div class="gu" style="text-align:left">ความเร็ว</div></div><div class="bigv" data-f="v">0</div><div class="gu">km/h</div></div><div id="d-bar" class="segs"></div>
+<div class="dgrid"><div><i>🕒 เวลา</i><b data-f="clock">--:--</b></div><div><i>🧭 ทิศ</i><b data-f="hd">-</b></div><div><i>⛽ วิ่งได้อีก</i><b data-f="rng">-</b><small>กม.</small></div><div><i>🛠 บริการถัดไป</i><b data-f="svc">-</b><small data-f="svn"> </small></div><div><i>📍 TRIP A</i><b data-f="a">0.0</b><small>กม.</small></div><div><i>🔋 แบตมือถือ</i><b data-f="bat">-</b></div></div>
+<div class="dq"><a id="q-fuel" target="_blank" rel="noopener" href="#">⛽ ปั๊มใกล้ฉัน</a><a id="q-car" target="_blank" rel="noopener" href="#">🏍️ ไปที่รถ</a><a id="q-mus" target="_blank" rel="noopener" href="#">🎵 เพลง</a></div></div>
+<div class="L L-ana"><svg id="a-svg" viewBox="0 0 300 300"></svg><div class="an"><div class="zl"></div><div class="bigv" data-f="v">0</div><div class="gu">km/h</div></div><div class="sp-s" style="grid-template-columns:repeat(3,1fr)"><div><i>TRIP A</i><b data-f="a">0</b><small>กม.</small></div><div><i>TOP</i><b data-f="top">0</b><small>km/h</small></div><div><i>เวลาวิ่ง</i><b data-f="t">0</b><small> </small></div></div></div>
+<div class="L L-min"><div class="mw"><svg id="m-svg" viewBox="0 0 300 300"></svg><div class="mn"><div class="bigv" data-f="v">0</div><div class="zl"></div></div></div><div class="mst"><span>TRIP A <b data-f="a">0.0</b> กม.</span><span>TOP <b data-f="top">0</b> km/h</span></div></div>
+</div>
+<div class="sp-bar"><button class="g" id="sp-x">✕ ปิด</button><button class="g" id="sp-m">จอ: ปกติ</button><button class="g" id="sp-gear" aria-label="ตั้งค่า">⚙</button></div>
+<div id="sp-set" hidden><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>ตั้งค่าหน้าปัด</b><button class="g" id="sp-sx">เสร็จ</button></div>
+<label class="mu" style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><input type="checkbox" id="sp-fxk" style="width:auto"> เอฟเฟกต์เส้นความเร็วเบื้องหลัง</label><label class="mu" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="sp-amb" style="width:auto"> ไฟขอบจอเปลี่ยนสีตามความเร็ว</label>
+<div class="row" style="margin-top:10px"><span class="mu">ECO ถึง</span><input id="sp-e" type="number" inputmode="numeric" style="max-width:72px;text-align:center"><span class="mu">CRUISE ถึง</span><input id="sp-c" type="number" inputmode="numeric" style="max-width:72px;text-align:center"><span class="mu">km/h</span></div>
+<div class="row" style="margin-top:10px"><button class="g" id="sp-ts">🎛 ทดสอบสี</button><button class="g" id="sp-wl">🔆 ค้างหน้าจอ</button></div><input type="range" id="sp-sim" min="0" max="140" value="0" hidden style="width:100%;margin-top:10px">
+<div class="row" style="margin-top:10px"><button class="g" id="sp-ra">รีเซ็ต Trip A</button><button class="g" id="sp-rb">รีเซ็ต Trip B</button></div>
+<div class="mu" style="margin-top:10px">ความเร็วจาก GPS อาจต่างจากไมล์รถเล็กน้อย · โหมดสะท้อน = วางมือถือหงายบนคอนโซลให้สะท้อนบนกระจกชิลด์</div></div>
+</div>
 <div id="mplayer" hidden><div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="mp-n">Spotify</b><button class="g" id="mp-x">ปิด</button></div><div id="mp-f"></div><div class="mu" style="margin-top:6px">ล็อกอิน Spotify ในเบราว์เซอร์นี้ไว้เพื่อฟังเต็มเพลง ถ้าไม่ได้ล็อกอินจะเล่นได้แค่ตัวอย่าง</div></div>
 <div id="mb"><div class="eq" id="eq"><i></i><i></i><i></i><i></i></div><div class="mt"><b id="mt-n">Ride Music</b><small id="mt-s">แตะเพลย์ลิสต์เพื่อเปิดใน Spotify</small></div><div id="mt-b" class="row" style="gap:6px;flex-wrap:nowrap"></div><button class="g" id="mt-e" aria-label="ตั้งค่าเพลย์ลิสต์">⚙</button></div>
 
@@ -1020,14 +1108,20 @@ const _pkR2=pkR;pkR=function(){_pkR2();lmUpd()};
 /* ===== SPEEDOMETER HUD ===== */
 let TR=LS('pcx-trip',{a:0,b:0,top:0,mt:0}),SPD={prev:null,v:0,un:null,mode:0,wl:null,sv:0};
 const f1=n=>(n).toFixed(1),hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function spR(){$('sp-v').textContent=Math.round(SPD.v);$('sp-top').textContent=Math.round(TR.top);$('sp-a').textContent=f1(TR.a);$('sp-b').textContent=f1(TR.b);$('sp-t').textContent=hms(TR.mt);$('sp-av').textContent=TR.mt>5?Math.round(TR.a/(TR.mt/3600)):0;
- $('sp-sum').textContent=`Trip A ${f1(TR.a)} กม.`}
+function rangeNow(){const av=avgKL(),lf=S.fuel[S.fuel.length-1];if(!av||!lf)return null;return Math.max(0,LS('pcx-tank',8.1)*av-Math.max(0,S.odo-lf.odo)-(SPD.sd||0))}
+function svcNow(){return[['น้ำมันเครื่อง',4000-Math.max(0,S.odo-S.oil)],['เฟืองท้าย',8000-Math.max(0,S.odo-S.gear)],...(S.extra||[]).map(x=>[x.n,x.iv-Math.max(0,S.odo-x.last)])].map(([n,r])=>[n,r-(SPD.sd||0)]).sort((a,b)=>a[1]-b[1])[0]}
+const HD=['N','NE','E','SE','S','SW','W','NW'];
+function spR(){const v=SPD.sim!=null?SPD.sim:SPD.v,sv=svcNow(),rg=rangeNow(),h=SPD.hd!=null?SPD.hd:(typeof wkH!=='undefined'&&wkH!=null?wkH:null),bt=SPD.bat;
+ const F={v:Math.round(v),a:f1(TR.a),b:f1(TR.b),top:Math.round(TR.top),t:hms(TR.mt),av:TR.mt>5?Math.round(TR.a/(TR.mt/3600)):0,ac:SPD.ac!=null?Math.round(SPD.ac):'-',clock:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),
+  hd:h==null?'-':HD[Math.round(h/45)%8]+' '+Math.round(h)+'°',rng:rg==null?'-':'~'+fm(rg),svc:sv[1]>=0?fm(sv[1]):'เกิน',svn:esc(sv[0]),bat:bt?Math.round(bt[0]*100)+'%'+(bt[1]?' ⚡':''):'-'};
+ document.querySelectorAll('#spd [data-f]').forEach(el=>{const x=F[el.dataset.f];if(x!=null&&el.textContent!==String(x))el.textContent=x});
+ spZ();$('sp-sum').textContent=`Trip A ${f1(TR.a)} กม.`}
 function spOn(p,e){if(!p){$('sp-g').textContent=e&&e.code===1?'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง':'จับ GPS ไม่ได้';return}
  const c=p.coords,t=p.timestamp,pr=SPD.prev;let v=null;
  if(c.speed!=null&&!isNaN(c.speed))v=c.speed;else if(pr){const dt=(t-pr.t)/1000;if(dt>.3&&dt<15){v=hv(pr.la,pr.lo,c.latitude,c.longitude)*1000/dt;v=SPD.sv?SPD.sv*.5+v*.5:v}}
- if(v!=null){SPD.sv=v;SPD.v=v*3.6<1?0:Math.min(300,v*3.6)}$('sp-g').textContent='GPS ±'+Math.round(c.accuracy)+' ม.';$('sp-ac').textContent=Math.round(c.accuracy);
- if(pr&&v!=null){const dt=(t-pr.t)/1000;if(dt>0&&dt<15&&c.accuracy<=40){const d=hv(pr.la,pr.lo,c.latitude,c.longitude);if(SPD.v>=2&&d<.2*Math.max(1,dt)){TR.a+=d;TR.b+=d}if(SPD.v>=3)TR.mt+=dt;if(SPD.v>TR.top&&c.accuracy<=40)TR.top=SPD.v}}
- SPD.prev={la:c.latitude,lo:c.longitude,t};if(++SPD.n%4===0||!SPD.n)SS('pcx-trip',TR);spR()}
+ if(v!=null){SPD.sv=v;SPD.v=v*3.6<1?0:Math.min(300,v*3.6)}$('sp-g').textContent='GPS ±'+Math.round(c.accuracy)+' ม.';$('sp-g').dataset.q=c.accuracy<=15?'g':c.accuracy<=40?'a':'r';
+ if(pr&&v!=null){const dt=(t-pr.t)/1000;if(dt>0&&dt<15&&c.accuracy<=40){const d=hv(pr.la,pr.lo,c.latitude,c.longitude);if(SPD.v>=2&&d<.2*Math.max(1,dt)){TR.a+=d;TR.b+=d;SPD.sd=(SPD.sd||0)+d}if(SPD.v>=3)TR.mt+=dt;if(SPD.v>TR.top&&c.accuracy<=40)TR.top=SPD.v}}
+ SPD.prev={la:c.latitude,lo:c.longitude,t};SPD.ac=c.accuracy;if(c.heading!=null&&!isNaN(c.heading)&&SPD.v>=3)SPD.hd=c.heading;if(++SPD.n%4===0||!SPD.n)SS('pcx-trip',TR);spR()}
 SPD.n=0;
 $('sp-open').onclick=()=>{if(!navigator.geolocation){$('sp-sum').textContent='เบราว์เซอร์ไม่รองรับ GPS';return}$('spd').hidden=false;$('sp-g').textContent='รอสัญญาณ GPS...';SPD.prev=null;SPD.sv=0;SPD.un=gpsSub(spOn);spR()};
 $('sp-x').onclick=()=>{$('spd').hidden=true;if(SPD.un){SPD.un();SPD.un=null}SS('pcx-trip',TR);spR();if(SPD.wl){SPD.wl.release().catch(()=>{});SPD.wl=null;$('sp-wl').textContent='🔆 ค้างหน้าจอ'}};
@@ -1046,4 +1140,64 @@ function infR(){const g=k=>(INF[k]||'').trim(),ph=g('t').replace(/[^0-9+]/g,'');
 $('scn-b').onclick=e=>{e.stopPropagation();$('scb').hidden=!$('scb').hidden};
 $('scb').addEventListener('click',e=>{if(e.target.closest('.tb'))$('scb').hidden=true});
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+/* ===== AMBIENT SHIFT LIGHT ===== */
+var ZN=LS('pcx-zone',{e:60,c:90,on:true});SPD.sim=null;SPD.lz='';
+const GA=-120,GB=120,GR=118,GX=150,GY=140;let GS=140;
+const gp=a=>{const r=a*Math.PI/180;return[GX+GR*Math.sin(r),GY-GR*Math.cos(r)]};
+const garc=(a0,a1)=>{const p=gp(a0),q=gp(a1);return'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+'A'+GR+' '+GR+' 0 '+(a1-a0>180?1:0)+' 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)};
+function gaugeB(){GS=Math.max(140,Math.ceil((ZN.c+30)/10)*10);const ang=v=>GA+240*Math.min(1,v/GS);
+ let s=`<path d="${garc(GA,GB)}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="18" stroke-linecap="round"/>`;
+ [[0,ZN.e,'#2edc8a'],[ZN.e,ZN.c,'#ffb020'],[ZN.c,GS,'#ff3b3b']].forEach(([a,b,c])=>{s+=`<path d="${garc(ang(a)+(a?.8:1),ang(b))}" fill="none" stroke="${c}" stroke-opacity=".3" stroke-width="18"/>`});
+ for(let v=0;v<=GS;v+=20){const r=ang(v)*Math.PI/180,sn=Math.sin(r),cs=Math.cos(r);s+=`<line x1="${GX+(GR-15)*sn}" y1="${GY-(GR-15)*cs}" x2="${GX+(GR-23)*sn}" y2="${GY-(GR-23)*cs}" stroke="#aab" stroke-width="2" opacity=".7"/><text x="${GX+(GR-38)*sn}" y="${GY-(GR-38)*cs+4}" text-anchor="middle" font-size="12" fill="#9aa3ad">${v}</text>`}
+ s+=`<path id="sp-arc" d="" fill="none" stroke-width="18" stroke-linecap="round" style="stroke:rgb(var(--zc));filter:drop-shadow(0 0 7px rgb(var(--zc)))"/><circle id="sp-tip" r="8" fill="#fff" style="filter:drop-shadow(0 0 8px rgb(var(--zc)))"/>`;$('sp-g2').innerHTML=s}
+const ZCOL={eco:[46,220,170],cru:[255,170,30],red:[255,40,40]};
+function barB(id,n){const el=$(id);if(!el)return;el.innerHTML=Array.from({length:n},(_,k)=>{const s=(k+1)/n*GS,c=s<=ZN.e*.5?'#3ab0ff':s<=ZN.e?'#2edc8a':s<=ZN.c?'#ffb020':'#ff3b3b';return `<i style="--lc:${c}"></i>`}).join('')}
+function barU(id,v){const el=$(id);if(!el)return;const n=el.children.length,k=Math.round(Math.min(1,v/GS)*n),pk=Math.min(n-1,Math.round(Math.min(1,TR.top/GS)*n)-1);[...el.children].forEach((c,i)=>{c.classList.toggle('on',i<k);c.classList.toggle('pk',i===pk&&TR.top>5)})}
+function anaB(){const C=150,R=138,A0=-135,SW=270,ang=v=>A0+SW*Math.min(1,v/GS),P=(a,r)=>{const q=a*Math.PI/180;return[C+r*Math.sin(q),C-r*Math.cos(q)]},arc=(a0,a1,r)=>{const p=P(a0,r),q=P(a1,r);return`M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`};
+ let s=`<defs><radialGradient id="af" cx=".5" cy=".45"><stop offset="0" stop-color="#1a1f27"/><stop offset="1" stop-color="#05070a"/></radialGradient></defs><circle cx="150" cy="150" r="146" fill="url(#af)" stroke="rgba(255,255,255,.18)" stroke-width="3"/><circle cx="150" cy="150" r="142" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>`;
+ [[0,ZN.e,'#2edc8a'],[ZN.e,ZN.c,'#ffb020'],[ZN.c,GS,'#ff3b3b']].forEach(([a,b,c])=>{s+=`<path d="${arc(ang(a),ang(b),126)}" fill="none" stroke="${c}" stroke-width="7" stroke-opacity=".75"/>`});
+ for(let v=0;v<=GS;v+=10){const a=ang(v),big=v%20===0,p=P(a,big?118:122),q=P(a,112-(big?4:0));s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#cfd6de" stroke-width="${big?2.5:1.2}"/>`;if(big){const l=P(a,92);s+=`<text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#cfd6de">${v}</text>`}}
+ s+=`<g id="a-nd" style="transform-origin:150px 150px;transition:transform .28s cubic-bezier(.3,1.5,.5,1)"><polygon points="147,160 153,160 151,48 149,48" fill="rgb(var(--zc))" style="filter:drop-shadow(0 0 6px rgb(var(--zc)))"/><polygon points="147,160 153,160 152,182 148,182" fill="#8b949e"/></g><circle cx="150" cy="150" r="13" fill="#10141a" stroke="rgb(var(--zc))" stroke-width="3"/><circle cx="150" cy="150" r="4" fill="rgb(var(--zc))"/>`;$('a-svg').innerHTML=s}
+function minB(){$('m-svg').innerHTML=`<circle cx="150" cy="150" r="130" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle id="m-ring" cx="150" cy="150" r="130" fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="0 817" style="stroke:rgb(var(--zc));filter:drop-shadow(0 0 10px rgb(var(--zc)));transition:stroke-dasharray .25s"/>`}
+function spZ(){if(typeof ZN==='undefined'||!ZN||!$('sp-arc'))return;const v=SPD.sim!=null?SPD.sim:SPD.v,z=v>ZN.c?'red':v>ZN.e?'cru':'eco',w=$('spd'),zt=ZN.on?{eco:'ECO · ประหยัด',cru:'CRUISE · เดินทาง',red:'⚠ ความเร็วสูง'}[z]:'';w.dataset.z=z;w.dataset.amb=ZN.on?'on':'off';SPD.zc=ZCOL[z];
+ const a=GA+240*Math.min(1,v/GS),q=gp(Math.max(a,GA+2));$('sp-arc').setAttribute('d',garc(GA,Math.max(a,GA+2)));$('sp-tip').setAttribute('cx',q[0]);$('sp-tip').setAttribute('cy',q[1]);
+ document.querySelectorAll('#spd .zl').forEach(el=>{if(el.textContent!==zt)el.textContent=zt});
+ const L=w.dataset.l;if(L==='bar')barU('b-bar',v);if(L==='dash')barU('d-bar',v);if(L==='ana'&&$('a-nd'))$('a-nd').style.transform='rotate('+(-135+270*Math.min(1,v/GS))+'deg)';if(L==='min'&&$('m-ring'))$('m-ring').setAttribute('stroke-dasharray',(Math.min(1,v/GS)*817)+' 817');
+ if(z==='red'&&SPD.lz!=='red'&&ZN.on&&navigator.vibrate){try{navigator.vibrate([150,80,150])}catch(e){}}SPD.lz=z}
+
+$('sp-amb').checked=ZN.on;$('sp-e').value=ZN.e;$('sp-c').value=ZN.c;
+$('sp-amb').onchange=()=>{ZN.on=$('sp-amb').checked;SS('pcx-zone',ZN);spR()};
+const zc=()=>{let e=parseFloat($('sp-e').value)||60,c=parseFloat($('sp-c').value)||90;if(c<=e)c=e+10;ZN.e=Math.max(10,e);ZN.c=c;$('sp-e').value=ZN.e;$('sp-c').value=ZN.c;SS('pcx-zone',ZN);gaugeB();barB("b-bar",40);barB("d-bar",30);anaB();spR()};
+$('sp-e').onchange=$('sp-c').onchange=zc;
+$('sp-ts').onclick=()=>{const s=$('sp-sim');s.hidden=!s.hidden;SPD.sim=s.hidden?null:+s.value;$('sp-ts').textContent=s.hidden?'🎛 ทดสอบสี':'🎛 ปิดการทดสอบ';spR()};
+$('sp-sim').oninput=e=>{SPD.sim=+e.target.value;spR()};
+const _spx=$('sp-x').onclick;$('sp-x').onclick=()=>{SPD.sim=null;$('sp-sim').hidden=true;$('sp-ts').textContent='🎛 ทดสอบสี';_spx()};
+gaugeB();barB('b-bar',40);barB('d-bar',30);anaB();minB();spR();
+$('sp-gear').onclick=()=>{$('sp-set').hidden=!$('sp-set').hidden};$('sp-sx').onclick=()=>{$('sp-set').hidden=true};
+
+/* ===== HUD LAYOUTS / FX ===== */
+const LAYS=[['arc','ARC'],['bar','DIGITAL'],['dash','ROADSYNC'],['ana','ANALOG'],['min','MINIMAL']];let LAY=LS('pcx-lay',0);if(!(LAY>=0&&LAY<LAYS.length))LAY=0;
+function setLay(i){LAY=(i+LAYS.length)%LAYS.length;$('spd').dataset.l=LAYS[LAY][0];SS('pcx-lay',LAY);document.querySelectorAll('#sp-lays button').forEach((b,k)=>b.classList.toggle('on',k===LAY));spR()}
+$('sp-lays').innerHTML=LAYS.map(([k,n],i)=>`<button data-i="${i}">${n}</button>`).join('');
+document.querySelectorAll('#sp-lays button').forEach(b=>b.onclick=()=>setLay(+b.dataset.i));
+(()=>{const w=$('sp-w');let x0=null,y0=0;w.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});w.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)setLay(LAY+(dx<0?1:-1))});w.addEventListener('pointercancel',()=>{x0=null})})();
+minB();setLay(LAY);
+let FXK=LS('pcx-fx',true);$('sp-fxk').checked=FXK;$('sp-fxk').onchange=()=>{FXK=$('sp-fxk').checked;SS('pcx-fx',FXK)};
+const FX={p:[],on:false,w:0,h:0};
+function fxInit(){const c=$('sp-fx'),d=Math.min(2,devicePixelRatio||1);FX.w=c.clientWidth;FX.h=c.clientHeight;c.width=FX.w*d;c.height=FX.h*d;FX.d=d;if(!FX.p.length)FX.p=Array.from({length:110},()=>({a:Math.random()*6.283,r:Math.random(),s:.3+Math.random()*.9}))}
+function fxLoop(){if($('spd').hidden){FX.on=false;return}requestAnimationFrame(fxLoop);
+ const c=$('sp-fx'),g=c.getContext('2d'),d=FX.d||1;if(c.clientWidth!==FX.w||c.clientHeight!==FX.h)fxInit();g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,FX.w,FX.h);
+ if(!FXK||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+ const v=SPD.sim!=null?SPD.sim:SPD.v,k=Math.min(1,v/GS),cx=FX.w/2,cy=FX.h*.42,R=Math.hypot(FX.w,FX.h)/2,z=SPD.zc||ZCOL.eco;
+ for(const p of FX.p){p.r+=(.004+k*.05)*p.s*(.4+p.r*1.6);if(p.r>1){p.r=.02+Math.random()*.1;p.a=Math.random()*6.283;p.s=.3+Math.random()*.9}
+  const r0=p.r*R,len=(2+k*p.r*R*.22),x0=cx+Math.cos(p.a)*r0,y0=cy+Math.sin(p.a)*r0,x1=cx+Math.cos(p.a)*(r0+len),y1=cy+Math.sin(p.a)*(r0+len),al=Math.min(1,p.r*1.4)*(.14+.55*k);
+  g.strokeStyle=`rgba(${z[0]},${z[1]},${z[2]},${al})`;g.lineWidth=1+k*1.8*p.r;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()}}
+function spOpen2(){SPD.sd=0;SPD.hd=null;SPD.ac=null;fxInit();if(!FX.on){FX.on=true;fxLoop()}clearInterval(SPD.ci);SPD.ci=setInterval(spR,1000);
+ try{const f=document.querySelector('#pit a.pit');const qf=$('q-fuel');qf.href=f&&f.href&&f.href!=='#'?f.href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ปั๊มน้ำมัน ใกล้ฉัน');const qc=$('q-car');if(PK){qc.href=gm(PK.la,PK.lo);qc.classList.remove('off')}else{qc.removeAttribute('href');qc.classList.add('off')}const qm=$('q-mus');if(PLS&&PLS[0]&&OKU.test(PLS[0][1]))qm.href=PLS[0][1];else qm.classList.add('off')}catch(e){}
+ if(navigator.getBattery&&!SPD.batP){SPD.batP=navigator.getBattery().then(b=>{const u=()=>{SPD.bat=[b.level,b.charging];spR()};b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);u()}).catch(()=>{})}
+ spR()}
+const _spo2=$('sp-open').onclick;$('sp-open').onclick=()=>{_spo2();if(!$('spd').hidden)spOpen2()};
+const _spx3=$('sp-x').onclick;$('sp-x').onclick=()=>{clearInterval(SPD.ci);_spx3()};
+addEventListener('resize',()=>{if(!$('spd').hidden)fxInit()});
 </script></body></html>
