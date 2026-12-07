@@ -444,6 +444,35 @@ html[data-t] #sp-lays button.on{background:rgb(var(--zc));color:#04100a;border-c
 .sp-s i{display:block;font-style:normal;font-size:10px;letter-spacing:1.5px;color:var(--mu)}
 html[data-t] #sp-lays button{padding:5px 9px;font-size:10.5px}
 #sp-lays{max-width:72%}
+
+/* ===== NAV layout ===== */
+#spd[data-l=nav]>#sp-w{flex:1;display:flex;flex-direction:column;min-height:0;max-width:none;width:100%;margin:6px 0 0}
+#sp-w.mir{transform:scaleX(-1)}#spd[data-l=nav] #sp-w.mir{transform:none}
+.L-nav{display:none}#spd[data-l=nav] .L-nav{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
+#nm{position:relative;flex:1;min-height:220px;overflow:hidden;border-radius:20px;background:#0d1117;touch-action:none;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 30px rgba(var(--zc),.18)}
+#nm-w{position:absolute;transform-origin:50% 50%}#nm-t,#nm-o{position:absolute;inset:0;width:100%;height:100%}#nm-o{pointer-events:none}
+#nm-t img{user-select:none;-webkit-user-drag:none}
+#nm-me{position:absolute;left:50%;top:50%;margin:-25px 0 0 -25px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(59,130,246,.8));z-index:3}
+#nv-ban{position:absolute;left:8px;right:8px;top:8px;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:18px;background:rgba(10,12,16,.93);border:1px solid rgba(var(--zc),.55);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#nv-ban[hidden]{display:none}#nv-arrow{flex:none;width:54px;height:54px}
+#nv-dist{font-family:Orbitron,Kanit,sans-serif;font-weight:900;font-size:24px;color:rgb(var(--zc))}#nv-txt{font-size:15px;font-weight:600;line-height:1.25}#nv-next{font-size:12px;color:var(--mu);margin-top:2px}
+.nvs{position:absolute;left:10px;bottom:10px;z-index:4;padding:8px 14px 6px;border-radius:20px;background:rgba(8,10,13,.88);border:2px solid rgba(var(--zc),.8);box-shadow:0 0 22px rgba(var(--zc),.4);text-align:center;min-width:104px}
+.nvs .bigv{font-size:46px}.nvs small{font-size:11px;color:var(--mu);letter-spacing:2px;display:block}.nvs .zl{font-size:9px;min-height:12px}
+.nmb{position:absolute;right:8px;bottom:10px;z-index:4;display:flex;flex-direction:column;gap:6px}
+html[data-t] .nmb button{width:42px;height:42px;padding:0;border-radius:12px;clip-path:none;background:rgba(10,12,16,.85);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none;font-size:18px;line-height:1}
+#nm-nt{position:absolute;left:8px;right:60px;top:72px;z-index:4;font-size:11px;background:rgba(0,0,0,.72);color:#ffd27a;padding:6px 8px;border-radius:8px}#nm-nt[hidden]{display:none}
+#nm .lma{position:absolute;right:56px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px;z-index:4}
+#nv-q{position:absolute;inset:0;z-index:8;padding:12px;background:rgba(8,10,13,.97);overflow:auto}#nv-q[hidden]{display:none}
+.rs{display:block;width:100%;text-align:left;margin:0 0 6px;padding:11px 12px;font-size:13px;font-weight:500}
+html[data-t] button.rs{border-radius:12px;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid rgba(255,255,255,.1);box-shadow:none;clip-path:none;font-style:normal}
+#nv-info{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:8px;align-items:center}
+#nv-info>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:6px 4px;text-align:center}#nv-info i{display:block;font-style:normal;font-size:10px;color:var(--mu)}#nv-info b{font-size:17px}
+html[data-t] #nv-info button{height:44px;padding:0 12px;border-radius:14px;font-size:14px;background:rgba(255,255,255,.08);color:var(--tx);border:1px solid rgba(255,255,255,.14);box-shadow:none;clip-path:none;font-style:normal}
+
+/* HUD: no scrolling, lock page behind */
+#spd{overflow:hidden!important;overscroll-behavior:contain;touch-action:none}
+#sp-set,#nv-q{touch-action:pan-y;overscroll-behavior:contain}
+html.hud-open,html.hud-open body{overflow:hidden!important;overscroll-behavior:none}
 </style></head><body>
 <div id="snow"></div><div class="stripes"></div><div class="top"><h1 class="logo">PCX<b>160</b></h1><button class="tb" id="mode" style="margin-left:auto">☀ Showroom</button></div>
 
@@ -600,6 +629,14 @@ html[data-t] #sp-lays button{padding:5px 9px;font-size:10.5px}
 <div id="spd" hidden data-l="arc"><canvas id="sp-fx"></canvas>
 <div class="sp-top"><span id="sp-g" class="sg">รอสัญญาณ GPS...</span><div id="sp-lays"></div></div>
 <div id="sp-w">
+<div class="L L-nav"><div id="nm"><div id="nm-w"><div id="nm-t"></div><svg id="nm-o"></svg></div>
+<div id="nm-me"><svg viewBox="-24 -24 48 48" width="50" height="50"><circle r="22" fill="rgba(59,130,246,.18)"/><path d="M0,-17 L12,13 L0,7 L-12,13Z" fill="#3b82f6" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div id="nv-ban" hidden><div id="nv-arrow"></div><div class="nvt"><div id="nv-dist"></div><div id="nv-txt"></div><div id="nv-next"></div></div></div>
+<div class="nvs"><div class="bigv" data-f="v">0</div><small>km/h</small><div class="zl"></div></div>
+<div class="nmb"><button id="nm-p" aria-label="ซูมเข้า">+</button><button id="nm-m" aria-label="ซูมออก">−</button><button id="nm-c" aria-label="กลับมาที่ฉัน">◎</button><button id="nm-s" aria-label="ค้นหาที่หมาย">🔍</button></div>
+<div id="nm-nt" hidden>แผนที่พื้นหลังโหลดไม่ได้ในกรอบนี้ (ถูกบล็อกรูปจากภายนอก) แต่ยังเห็นตำแหน่ง เส้นทาง และลูกศรบอกทาง</div><div class="lma">© OpenStreetMap</div>
+<div id="nv-q" hidden><div class="row"><input id="nq" placeholder="ค้นหาสถานที่ หรือวางพิกัด 12.68,101.28"><button id="nq-go">ค้นหา</button><button class="g" id="nq-x">✕</button></div><div id="nq-c" class="row" style="margin:8px 0;gap:6px"></div><div id="nq-r"></div><div class="mu" style="margin-top:8px">เคล็ดลับ: กดค้างบนแผนที่เพื่อปักหมุดที่หมายได้เลย</div></div></div>
+<div id="nv-info"><div><i>เหลือ</i><b id="nv-rem">-</b></div><div><i>ถึงเวลา</i><b id="nv-eta">-</b></div><div><i>อีก</i><b id="nv-dur">-</b></div><button class="g" id="nv-vc" aria-label="เสียงนำทาง">🔊</button><button class="g" id="nv-stop">⏹ หยุด</button></div></div>
 <div class="L L-arc"><div class="gw"><svg id="sp-g2" viewBox="0 0 300 215"></svg><div class="gn"><div class="zl"></div><div class="bigv" data-f="v">0</div><div class="gu">km/h</div></div></div>
 <div class="sp-s"><div><i>TRIP A</i><b data-f="a">0</b><small>กม.</small></div><div><i>TRIP B</i><b data-f="b">0</b><small>กม.</small></div><div><i>TOP</i><b data-f="top">0</b><small>km/h</small></div><div><i>เวลาวิ่ง</i><b data-f="t">0</b><small> </small></div></div>
 <div class="mu c">เฉลี่ย <b data-f="av">0</b> km/h · GPS ±<b data-f="ac">-</b> ม.</div></div>
@@ -1121,7 +1158,7 @@ function spOn(p,e){if(!p){$('sp-g').textContent=e&&e.code===1?'ไม่ได�
  if(c.speed!=null&&!isNaN(c.speed))v=c.speed;else if(pr){const dt=(t-pr.t)/1000;if(dt>.3&&dt<15){v=hv(pr.la,pr.lo,c.latitude,c.longitude)*1000/dt;v=SPD.sv?SPD.sv*.5+v*.5:v}}
  if(v!=null){SPD.sv=v;SPD.v=v*3.6<1?0:Math.min(300,v*3.6)}$('sp-g').textContent='GPS ±'+Math.round(c.accuracy)+' ม.';$('sp-g').dataset.q=c.accuracy<=15?'g':c.accuracy<=40?'a':'r';
  if(pr&&v!=null){const dt=(t-pr.t)/1000;if(dt>0&&dt<15&&c.accuracy<=40){const d=hv(pr.la,pr.lo,c.latitude,c.longitude);if(SPD.v>=2&&d<.2*Math.max(1,dt)){TR.a+=d;TR.b+=d;SPD.sd=(SPD.sd||0)+d}if(SPD.v>=3)TR.mt+=dt;if(SPD.v>TR.top&&c.accuracy<=40)TR.top=SPD.v}}
- SPD.prev={la:c.latitude,lo:c.longitude,t};SPD.ac=c.accuracy;if(c.heading!=null&&!isNaN(c.heading)&&SPD.v>=3)SPD.hd=c.heading;if(++SPD.n%4===0||!SPD.n)SS('pcx-trip',TR);spR()}
+ SPD.prev={la:c.latitude,lo:c.longitude,t};SPD.ac=c.accuracy;if(c.heading!=null&&!isNaN(c.heading)&&SPD.v>=3)SPD.hd=c.heading;if(++SPD.n%4===0||!SPD.n)SS('pcx-trip',TR);spR();navUpd(c)}
 SPD.n=0;
 $('sp-open').onclick=()=>{if(!navigator.geolocation){$('sp-sum').textContent='เบราว์เซอร์ไม่รองรับ GPS';return}$('spd').hidden=false;$('sp-g').textContent='รอสัญญาณ GPS...';SPD.prev=null;SPD.sv=0;SPD.un=gpsSub(spOn);spR()};
 $('sp-x').onclick=()=>{$('spd').hidden=true;if(SPD.un){SPD.un();SPD.un=null}SS('pcx-trip',TR);spR();if(SPD.wl){SPD.wl.release().catch(()=>{});SPD.wl=null;$('sp-wl').textContent='🔆 ค้างหน้าจอ'}};
@@ -1177,11 +1214,11 @@ gaugeB();barB('b-bar',40);barB('d-bar',30);anaB();minB();spR();
 $('sp-gear').onclick=()=>{$('sp-set').hidden=!$('sp-set').hidden};$('sp-sx').onclick=()=>{$('sp-set').hidden=true};
 
 /* ===== HUD LAYOUTS / FX ===== */
-const LAYS=[['arc','ARC'],['bar','DIGITAL'],['dash','ROADSYNC'],['ana','ANALOG'],['min','MINIMAL']];let LAY=LS('pcx-lay',0);if(!(LAY>=0&&LAY<LAYS.length))LAY=0;
-function setLay(i){LAY=(i+LAYS.length)%LAYS.length;$('spd').dataset.l=LAYS[LAY][0];SS('pcx-lay',LAY);document.querySelectorAll('#sp-lays button').forEach((b,k)=>b.classList.toggle('on',k===LAY));spR()}
+const LAYS=[['nav','NAV'],['arc','ARC'],['bar','DIGITAL'],['dash','ROADSYNC'],['ana','ANALOG'],['min','MINIMAL']];let LAY=Math.max(0,LAYS.findIndex(x=>x[0]===LS('pcx-lay2','nav')));
+function setLay(i){LAY=(i+LAYS.length)%LAYS.length;$('spd').dataset.l=LAYS[LAY][0];SS('pcx-lay2',LAYS[LAY][0]);if(LAYS[LAY][0]==='nav')setTimeout(()=>{nmInit();nmDraw()},40);document.querySelectorAll('#sp-lays button').forEach((b,k)=>b.classList.toggle('on',k===LAY));spR()}
 $('sp-lays').innerHTML=LAYS.map(([k,n],i)=>`<button data-i="${i}">${n}</button>`).join('');
 document.querySelectorAll('#sp-lays button').forEach(b=>b.onclick=()=>setLay(+b.dataset.i));
-(()=>{const w=$('sp-w');let x0=null,y0=0;w.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});w.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)setLay(LAY+(dx<0?1:-1))});w.addEventListener('pointercancel',()=>{x0=null})})();
+(()=>{const w=$('sp-w');let x0=null,y0=0;w.addEventListener('pointerdown',e=>{if(e.target.closest('#nm,#nv-q,#nv-info'))return;x0=e.clientX;y0=e.clientY});w.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)setLay(LAY+(dx<0?1:-1))});w.addEventListener('pointercancel',()=>{x0=null})})();
 minB();setLay(LAY);
 let FXK=LS('pcx-fx',true);$('sp-fxk').checked=FXK;$('sp-fxk').onchange=()=>{FXK=$('sp-fxk').checked;SS('pcx-fx',FXK)};
 const FX={p:[],on:false,w:0,h:0};
@@ -1200,4 +1237,113 @@ function spOpen2(){SPD.sd=0;SPD.hd=null;SPD.ac=null;fxInit();if(!FX.on){FX.on=tr
 const _spo2=$('sp-open').onclick;$('sp-open').onclick=()=>{_spo2();if(!$('spd').hidden)spOpen2()};
 const _spx3=$('sp-x').onclick;$('sp-x').onclick=()=>{clearInterval(SPD.ci);_spx3()};
 addEventListener('resize',()=>{if(!$('spd').hidden)fxInit()});
+
+/* ===== NAV: map + route + turn-by-turn ===== */
+const NV={dest:null,route:null,prog:0,along:0,dev:0,off:0,lastRe:0,voice:LS('pcx-voice',true),said:{},busy:false,me:null,err:false,tried:false,res:[]};
+const NM={la:13.75,lo:100.5,z:16,tiles:new Map(),ok:0,fail:0,follow:true,hd:0,th:0,w:0,h:0,W:0,init:false,manZ:0};
+const M2=(la0,lo0,la,lo)=>[(lo-lo0)*Math.cos(la0*Math.PI/180)*111320,(la-la0)*110540];
+const sa=(a,b)=>((b-a+540)%360)-180;
+function nearestSeg(R,la,lo,from,win){const n=R.pts.length;let best={d:1e9,i:0,along:0};const a=Math.max(0,from-3),b=win?Math.min(n-2,from+win):n-2;
+ for(let i=a;i<=b;i++){const[x1,y1]=M2(la,lo,R.pts[i][0],R.pts[i][1]),[x2,y2]=M2(la,lo,R.pts[i+1][0],R.pts[i+1][1]),dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(x1*dx+y1*dy)/L)):0,d=Math.hypot(x1+t*dx,y1+t*dy);if(d<best.d)best={d,i,along:R.cum[i]+t*(R.cum[i+1]-R.cum[i])}}return best}
+function nvBuild(j){const r=j.routes[0],pts=r.geometry.coordinates.map(c=>[c[1],c[0]]),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hv(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1])*1000);
+ const steps=[];let from=0;(r.legs[0].steps||[]).forEach(s=>{const m=s.maneuver,l=m.location;let bi=from,bd=1e9;for(let i=from;i<pts.length;i++){const d=hv(pts[i][0],pts[i][1],l[1],l[0]);if(d<bd){bd=d;bi=i}}from=bi;steps.push({type:m.type,mod:m.modifier||'',name:s.name||'',ex:m.exit||0,at:cum[bi]})});
+ return{pts,cum,total:cum[cum.length-1],dur:r.duration,steps}}
+const MODT={'uturn':'กลับรถ','sharp right':'เลี้ยวขวาหักศอก','right':'เลี้ยวขวา','slight right':'เฉียงขวา','straight':'ตรงไป','slight left':'เฉียงซ้าย','left':'เลี้ยวซ้าย','sharp left':'เลี้ยวซ้ายหักศอก'};
+function nvInstr(s){const m=MODT[s.mod]||'ตรงไป',road=s.name?' เข้า'+s.name:'';
+ if(s.type==='arrive')return'ถึงจุดหมาย';if(s.type==='roundabout'||s.type==='rotary'||s.type==='roundabout turn')return'เข้าวงเวียน ออกทางออกที่ '+(s.ex||'ถัดไป')+road;
+ if(s.type==='exit roundabout'||s.type==='exit rotary')return'ออกจากวงเวียน'+road;if(s.type==='fork')return'ชิด'+(/left/.test(s.mod)?'ซ้าย':'ขวา')+'ที่ทางแยก'+road;
+ if(s.type==='on ramp')return'ขึ้นทางลาด '+m+road;if(s.type==='off ramp')return'ลงทางออก '+m+road;if(s.type==='merge')return'ตรงไปเข้าร่วมถนน'+road;if(s.type==='end of road')return m+'ที่สุดถนน'+road;if(s.type==='continue')return'ตรงต่อไป'+road;
+ return m+road}
+function nvArrow(s){const st=s&&s.type;if(st==='arrive')return'<svg viewBox="-30 -30 60 60" width="54" height="54"><path d="M0,22 C-14,4 -18,-4 -18,-10 A18,18 0 1 1 18,-10 C18,-4 14,4 0,22Z" fill="#ff3b3b" stroke="#fff" stroke-width="3"/><circle cy="-10" r="6" fill="#fff"/></svg>';
+ if(/roundabout|rotary/.test(st||''))return'<svg viewBox="-30 -30 60 60" width="54" height="54"><circle r="13" fill="none" stroke="#fff" stroke-width="5"/><path d="M0,-13 L0,-28" stroke="#fff" stroke-width="5"/><polygon points="-8,-24 8,-24 0,-34" fill="#fff"/></svg>';
+ const A={'uturn':180,'sharp right':135,'right':90,'slight right':45,'straight':0,'slight left':-45,'left':-90,'sharp left':-135}[s?s.mod:'straight'];
+ if(s&&s.mod==='uturn')return'<svg viewBox="-30 -30 60 60" width="54" height="54"><path d="M-10,24 L-10,-6 A12,12 0 0 1 14,-6 L14,10" fill="none" stroke="#fff" stroke-width="8"/><polygon points="6,8 22,8 14,22" fill="#fff"/></svg>';
+ return`<svg viewBox="-30 -30 60 60" width="54" height="54"><g transform="rotate(${A==null?0:A})"><path d="M0,-26 L17,-5 L7,-5 L7,24 L-7,24 L-7,-5 L-17,-5Z" fill="#fff" stroke="#000" stroke-opacity=".4" stroke-width="2"/></g></svg>`}
+const fd=d=>d<30?'ตอนนี้':d<1000?Math.round(d/10)*10+' ม.':(d/1000).toFixed(1)+' กม.';
+function nvSay(x){if(!NV.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='th-TH';speechSynthesis.speak(u)}catch(e){}}
+function nvNext(){const R=NV.route;let k=R.steps.findIndex((s,i)=>i>0&&s.at>NV.along+8);if(k<0)k=R.steps.length-1;return{k,s:R.steps[k],d:Math.max(0,R.steps[k].at-NV.along)}}
+function nvUI(){const ban=$('nv-ban'),me=NV.me;
+ if(!NV.dest){ban.hidden=true;$('nv-rem').textContent=$('nv-eta').textContent=$('nv-dur').textContent='-';return}
+ ban.hidden=false;if(!me){$('nv-arrow').innerHTML=nvArrow(null);$('nv-dist').textContent='';$('nv-txt').textContent='รอสัญญาณ GPS...';$('nv-next').textContent=NV.dest.name;return}
+ const R=NV.route,straight=hv(me.la,me.lo,NV.dest.la,NV.dest.lo)*1000;
+ if(R){const rem=Math.max(0,R.total-NV.along),nx=nvNext(),dur=R.dur*(rem/Math.max(1,R.total));
+  if(rem<25){$('nv-arrow').innerHTML=nvArrow({type:'arrive'});$('nv-dist').textContent='';$('nv-txt').textContent='🎉 ถึงที่หมายแล้ว';$('nv-next').textContent=NV.dest.name;if(!NV.said.end){NV.said.end=1;nvSay('ถึงจุดหมายแล้ว')}}
+  else{const tx=nvInstr(nx.s),nn=R.steps[nx.k+1];$('nv-arrow').innerHTML=nvArrow(nx.s);$('nv-dist').textContent=fd(nx.d);$('nv-txt').textContent=tx;$('nv-next').textContent=nn?'จากนั้น '+nvInstr(nn):NV.dest.name;
+   const k=nx.k;if(nx.d<=330&&nx.d>140&&!NV.said[k+'a']){NV.said[k+'a']=1;nvSay('ในอีก '+Math.round(nx.d/100)*100+' เมตร '+tx)}if(nx.d<=130&&nx.d>40&&!NV.said[k+'b']){NV.said[k+'a']=NV.said[k+'b']=1;nvSay('ในอีก 100 เมตร '+tx)}if(nx.d<=40&&!NV.said[k+'c']){NV.said[k+'a']=NV.said[k+'b']=NV.said[k+'c']=1;nvSay(tx)}}
+  $('nv-rem').textContent=fd(rem).replace('ตอนนี้','0 ม.');$('nv-eta').textContent=new Date(Date.now()+dur*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});$('nv-dur').textContent=dur>=3600?Math.floor(dur/3600)+' ชม. '+Math.round(dur%3600/60)+' น.':Math.max(1,Math.round(dur/60))+' น.'}
+ else{const b=brg(me.la,me.lo,NV.dest.la,NV.dest.lo),h=NM.th||0,rel=((b-h)%360+360)%360;$('nv-arrow').innerHTML=`<svg viewBox="-30 -30 60 60" width="54" height="54"><g transform="rotate(${rel})"><path d="M0,-26 L17,-5 L7,-5 L7,24 L-7,24 L-7,-5 L-17,-5Z" fill="#fff"/></g></svg>`;$('nv-dist').textContent=fd(straight);
+  $('nv-txt').textContent=NV.busy?'กำลังคำนวณเส้นทาง...':(NV.err?'คำนวณเส้นทางไม่ได้ · ใช้ลูกศรชี้ทิศตรงไปที่หมาย':'ไปทาง '+DIRS[Math.round(b/45)%8]);$('nv-next').textContent=NV.dest.name;
+  $('nv-rem').textContent=fd(straight);$('nv-eta').textContent='-';$('nv-dur').textContent=Math.max(1,Math.round(straight/(Math.max(30,SPD.v)/3.6)/60))+' น.'}}
+async function nvRoute(re){const me=NV.me,d=NV.dest;if(!me||!d||NV.busy)return;NV.busy=true;nvUI();
+ try{const j=await jf(`https://router.project-osrm.org/route/v1/driving/${me.lo},${me.la};${d.lo},${d.la}?overview=full&geometries=geojson&steps=true`);if(!j.routes||!j.routes[0])throw 0;NV.route=nvBuild(j);NV.prog=0;NV.along=0;NV.said={};NV.err=false;NV.off=0;if(!re){NM.manZ=0}}
+ catch(e){NV.route=null;NV.err=true}NV.busy=false;nvUI();nmDraw()}
+function nvSetDest(la,lo,name){NV.dest={la,lo,name:name||'ที่หมาย'};NV.route=null;NV.err=false;NV.said={};NV.tried=false;NV.off=0;$('nv-q').hidden=true;
+ const rc=LS('pcx-nvr',[]).filter(x=>!(Math.abs(x.la-la)<1e-4&&Math.abs(x.lo-lo)<1e-4));rc.unshift({la,lo,name:NV.dest.name});SS('pcx-nvr',rc.slice(0,4));
+ NM.follow=true;NM.manZ=0;if(NV.me){NV.tried=true;nvRoute()}nvUI();nmDraw()}
+function nvStop(){NV.dest=null;NV.route=null;NV.err=false;try{speechSynthesis.cancel()}catch(e){}nvUI();nmDraw()}
+function navUpd(c){NV.me={la:c.latitude,lo:c.longitude,ac:c.accuracy};if(SPD.hd!=null&&SPD.v>=3)NM.th=SPD.hd;
+ if(NV.route){const nr=nearestSeg(NV.route,c.latitude,c.longitude,NV.prog,60);let b=nr;if(nr.d>80){const g=nearestSeg(NV.route,c.latitude,c.longitude,0,0);if(g.d<nr.d)b=g}NV.prog=b.i;NV.along=b.along;NV.dev=b.d;
+  if(b.d>70&&c.accuracy<=40)NV.off++;else NV.off=0;if(NV.off>=3&&Date.now()-NV.lastRe>8000){NV.lastRe=Date.now();nvRoute(true)}}
+ else if(NV.dest&&!NV.tried){NV.tried=true;nvRoute()}
+ if(NM.follow){NM.la=c.latitude;NM.lo=c.longitude}nvUI();nmDraw()}
+/* ---- map engine ---- */
+function nmZoomAuto(){if(!NM.follow||Date.now()-NM.manZ<15000)return;const v=SPD.sim!=null?SPD.sim:SPD.v;let z=v<15?18:v<40?17:v<70?16:v<100?15:14;if(NV.route){const n=nvNext();if(n.d<180)z=Math.max(z,18)}NM.z=z}
+function nmSize(){const m=$('nm');NM.w=m.clientWidth;NM.h=m.clientHeight;NM.W=Math.ceil(Math.hypot(NM.w,NM.h))+4}
+function nmDraw(){if(!NM.init||$('spd').hidden||$('spd').dataset.l!=='nav')return;nmSize();if(!NM.w)return;nmZoomAuto();
+ NM.hd+=sa(NM.hd,NM.th)*.35;const rot=NM.follow?NM.hd:0,sh=NM.follow?NM.h*.16:0,W=NM.W,z=NM.z,n=2**z,c=PJ(NM.la,NM.lo,z),tx0=c[0]-W/2,ty0=c[1]-W/2,wr=$('nm-w'),L=$('nm-t'),need=new Set();
+ wr.style.cssText=`width:${W}px;height:${W}px;left:${(NM.w-W)/2}px;top:${(NM.h-W)/2}px;transform:translateY(${sh}px) rotate(${-rot}deg)`;
+ for(let ty=Math.floor(ty0/256);ty<=Math.floor((ty0+W)/256);ty++){if(ty<0||ty>=n)continue;for(let tx=Math.floor(tx0/256);tx<=Math.floor((tx0+W)/256);tx++){const wx=((tx%n)+n)%n,k=z+'/'+wx+'/'+ty,key=k+'@'+tx;need.add(key);let im=NM.tiles.get(key);
+  if(!im){im=new Image();im.alt='';im.draggable=false;im.style.cssText='position:absolute;left:0;top:0;width:256px;height:256px;max-width:none';im.onload=()=>{NM.ok++;nmNote()};im.onerror=()=>{NM.fail++;im.style.display='none';nmNote()};im.src='https://tile.openstreetmap.org/'+k+'.png';L.appendChild(im);NM.tiles.set(key,im)}
+  im.style.transform='translate('+Math.round(tx*256-tx0)+'px,'+Math.round(ty*256-ty0)+'px)'}}
+ for(const[k,im]of NM.tiles)if(!need.has(k)){im.remove();NM.tiles.delete(k)}
+ const A='rgb('+rgbc()+')',P=(la,lo)=>{const p=PJ(la,lo,z);return[p[0]-tx0,p[1]-ty0]};let o='';
+ if(NM.ok===0&&NM.fail>=3){const ox=((-tx0)%64+64)%64,oy=((-ty0)%64+64)%64;for(let x=ox;x<W;x+=64)o+=`<line x1="${x}" y1="0" x2="${x}" y2="${W}" stroke="rgba(255,255,255,.07)"/>`;for(let y=oy;y<W;y+=64)o+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="rgba(255,255,255,.07)"/>`}
+ const R=NV.route;
+ if(R){const st=Math.max(1,Math.floor(R.pts.length/1600)),pl=(a,b)=>{const q=[];for(let i=a;i<=b;i+=st)q.push(P(R.pts[i][0],R.pts[i][1]).map(v=>v.toFixed(1)).join(','));q.push(P(R.pts[b][0],R.pts[b][1]).map(v=>v.toFixed(1)).join(','));return q.join(' ')},pg=Math.min(NV.prog+1,R.pts.length-1);
+  if(pg>0)o+=`<polyline points="${pl(0,pg)}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<polyline points="${pl(pg,R.pts.length-1)}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="${pl(pg,R.pts.length-1)}" fill="none" stroke="${A}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`}
+ else if(NV.dest&&NV.me){const a=P(NV.me.la,NV.me.lo),b=P(NV.dest.la,NV.dest.lo);o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${A}" stroke-width="5" stroke-dasharray="10 8"/>`}
+ (typeof SP_!=='undefined'?SP_:[]).forEach(s=>{const p=P(s.la,s.lo);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${s.v?A:'#f5b301'}" stroke="#000" stroke-width="1.5"/>`});
+ if(typeof PK!=='undefined'&&PK){const p=P(PK.la,PK.lo);o+=`<g transform="translate(${p[0]},${p[1]}) rotate(${rot})"><circle r="14" fill="#111" stroke="${A}" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="16">🏍️</text></g>`}
+ if(NV.dest){const p=P(NV.dest.la,NV.dest.lo);o+=`<g transform="translate(${p[0]},${p[1]}) rotate(${rot})"><path d="M0,0 C-10,-16 -15,-24 -15,-31 A15,15 0 1 1 15,-31 C15,-24 10,-16 0,0Z" fill="#ff3b3b" stroke="#fff" stroke-width="2.5"/><circle cy="-31" r="5.5" fill="#fff"/></g>`}
+ if(!NM.follow&&NV.me){const p=P(NV.me.la,NV.me.lo);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#3b82f6" stroke="#fff" stroke-width="3"/>`}
+ $('nm-o').setAttribute('viewBox','0 0 '+W+' '+W);$('nm-o').innerHTML=o;
+ const me=$('nm-me');me.style.display=NM.follow?'block':'none';me.style.top=`calc(50% + ${sh}px)`}
+function nmNote(){$('nm-nt').hidden=!(NM.ok===0&&NM.fail>=3)}
+function nmInit(){if(NM.init)return;NM.init=true;const m=$('nm');try{new ResizeObserver(()=>nmDraw()).observe(m)}catch(e){}
+ const ptr=new Map();let last=0,pd=0,lp=null,lpx=null;
+ const unp=(x,y)=>{const r=m.getBoundingClientRect(),rot=NM.follow?NM.hd:0,sh=NM.follow?NM.h*.16:0,dx=x-r.left-NM.w/2,dy=y-r.top-NM.h/2-sh,a=rot*Math.PI/180,px=dx*Math.cos(a)-dy*Math.sin(a),py=dx*Math.sin(a)+dy*Math.cos(a),c=PJ(NM.la,NM.lo,NM.z);return UP(c[0]+px,c[1]+py,NM.z)};
+ m.addEventListener('pointerdown',e=>{if(e.target.closest('.nmb,#nv-q,#nv-ban'))return;m.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);lpx=[e.clientX,e.clientY];clearTimeout(lp);lp=setTimeout(()=>{if(ptr.size===1&&lpx){const q=unp(lpx[0],lpx[1]);nvSetDest(q[0],q[1],'จุดที่ปักหมุด');try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}},650);if(ptr.size===2){const[a,b]=[...ptr.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);clearTimeout(lp)}});
+ m.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;if(lpx&&Math.hypot(e.clientX-lpx[0],e.clientY-lpx[1])>8)clearTimeout(lp);
+  if(ptr.size===1){const dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.abs(dx)+Math.abs(dy)>0){if(NM.follow){NM.follow=false;NM.hd=0}const c=PJ(NM.la,NM.lo,NM.z),q=UP(c[0]-dx,c[1]-dy,NM.z);NM.la=q[0];NM.lo=q[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);nmDraw()}}
+  else{ptr.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd&&d/pd>1.5){NM.z=Math.min(19,NM.z+1);NM.manZ=Date.now();pd=d;nmDraw()}else if(pd&&d/pd<.66){NM.z=Math.max(2,NM.z-1);NM.manZ=Date.now();pd=d;nmDraw()}}});
+ const up=e=>{clearTimeout(lp);ptr.delete(e.pointerId);pd=0};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+ m.addEventListener('wheel',e=>{e.preventDefault();if(Date.now()-last<150)return;last=Date.now();NM.z=Math.max(2,Math.min(19,NM.z+(e.deltaY<0?1:-1)));NM.manZ=Date.now();nmDraw()},{passive:false});
+ $('nm-p').onclick=()=>{NM.z=Math.min(19,NM.z+1);NM.manZ=Date.now();nmDraw()};$('nm-m').onclick=()=>{NM.z=Math.max(2,NM.z-1);NM.manZ=Date.now();nmDraw()};
+ $('nm-c').onclick=()=>{NM.follow=true;NM.manZ=0;if(NV.me){NM.la=NV.me.la;NM.lo=NV.me.lo}nmDraw()};
+ $('nm-s').onclick=()=>{nvQ()};$('nq-x').onclick=()=>{$('nv-q').hidden=true};$('nv-stop').onclick=nvStop;
+ $('nv-vc').onclick=()=>{NV.voice=!NV.voice;SS('pcx-voice',NV.voice);$('nv-vc').textContent=NV.voice?'🔊':'🔇';if(!NV.voice)try{speechSynthesis.cancel()}catch(e){}};$('nv-vc').textContent=NV.voice?'🔊':'🔇';
+ $('nq-go').onclick=nvSearch;$('nq').onkeydown=e=>{if(e.key==='Enter')nvSearch()};
+ if(NV.me){NM.la=NV.me.la;NM.lo=NV.me.lo}else if(typeof PK!=='undefined'&&PK){NM.la=PK.la;NM.lo=PK.lo}}
+function nvQ(){const ch=[];if(typeof PK!=='undefined'&&PK)ch.push(['🏍️ รถของฉัน',PK.la,PK.lo]);(typeof SP_!=='undefined'?SP_:[]).slice(0,4).forEach(s=>ch.push(['📍 '+s.n,s.la,s.lo]));LS('pcx-nvr',[]).forEach(r=>ch.push(['🕘 '+r.name.slice(0,18),r.la,r.lo]));
+ $('nq-c').innerHTML=ch.length?ch.map((c,i)=>`<button class="tb" data-i="${i}">${esc(c[0])}</button>`).join(''):'<span class="mu">ยังไม่มีสถานที่ที่บันทึกไว้</span>';
+ document.querySelectorAll('#nq-c .tb').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];nvSetDest(c[1],c[2],c[0].replace(/^\S+\s/,''))});$('nq-r').innerHTML='';$('nv-q').hidden=false;setTimeout(()=>$('nq').focus(),50)}
+async function nvSearch(){const q=$('nq').value.trim();if(!q)return;const m=q.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);if(m){nvSetDest(+m[1],+m[2],'พิกัด '+q);return}
+ $('nq-r').innerHTML='<div class="mu">กำลังค้นหา...</div>';
+ try{const vb=NV.me?`&viewbox=${NV.me.lo-1},${NV.me.la+1},${NV.me.lo+1},${NV.me.la-1}`:'';const j=await jf(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&limit=6&accept-language=th${vb}`);NV.res=j;
+  $('nq-r').innerHTML=j.length?j.map((r,i)=>`<button class="rs" data-i="${i}">${esc(r.display_name.slice(0,96))}</button>`).join(''):'<div class="mu">ไม่พบสถานที่นี้ ลองพิมพ์ชื่อให้ละเอียดขึ้น</div>';
+  document.querySelectorAll('#nq-r .rs').forEach(b=>b.onclick=()=>{const r=NV.res[+b.dataset.i];nvSetDest(+r.lat,+r.lon,r.display_name.split(',')[0])})}
+ catch(e){$('nq-r').innerHTML='<div class="mu">ค้นหาไม่ได้ (อาจไม่มีอินเทอร์เน็ตหรือที่โฮสต์บล็อกการเชื่อมต่อ) เลือกจากปุ่มด้านบน วางพิกัด หรือกดค้างบนแผนที่เพื่อปักหมุดได้</div>'}}
+const _spo3=$('sp-open').onclick;$('sp-open').onclick=()=>{_spo3();if(!$('spd').hidden){NV.tried=false;if($('spd').dataset.l==='nav')setTimeout(()=>{nmInit();nmDraw()},60)}};
+nvUI();
+
+/* ===== HUD fit & lock ===== */
+function hudFit(){const s=$('spd');if(s.hidden)return;const w=$('sp-w');w.style.zoom=1;if(s.dataset.l==='nav')return;
+ const cs=getComputedStyle(s),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),av=s.clientHeight-pad-s.querySelector('.sp-top').offsetHeight-s.querySelector('.sp-bar').offsetHeight-28,h0=w.scrollHeight;
+ if(h0>0)w.style.zoom=Math.max(.45,Math.min(1,av/h0))}
+const _setLay=setLay;setLay=function(i){_setLay(i);setTimeout(hudFit,80)};
+const _spo4=$('sp-open').onclick;$('sp-open').onclick=()=>{_spo4();if(!$('spd').hidden){document.documentElement.classList.add('hud-open');setTimeout(hudFit,120)}};
+const _spx4=$('sp-x').onclick;$('sp-x').onclick=()=>{document.documentElement.classList.remove('hud-open');_spx4()};
+addEventListener('resize',()=>setTimeout(hudFit,60));addEventListener('orientationchange',()=>setTimeout(hudFit,250));
+document.querySelectorAll('#sp-lays button').forEach(b=>b.onclick=()=>setLay(+b.dataset.i));
 </script></body></html>
