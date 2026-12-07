@@ -473,6 +473,34 @@ html[data-t] #nv-info button{height:44px;padding:0 12px;border-radius:14px;font-
 #spd{overflow:hidden!important;overscroll-behavior:contain;touch-action:none}
 #sp-set,#nv-q{touch-action:pan-y;overscroll-behavior:contain}
 html.hud-open,html.hud-open body{overflow:hidden!important;overscroll-behavior:none}
+/* ===== SUN MODE (high contrast for direct sunlight) ===== */
+html[data-s]{--bk:#fff;--tx:#000;--mu:#1a1a1a;--g:color-mix(in srgb,rgb(var(--rgb)) 40%,#000);--wa:#8a5a00;--da:#c00000;color-scheme:light}
+html[data-s] body{background:#fff!important;color:#000;font-weight:500}
+html[data-s] body::after,html[data-s] .stripes,html[data-s] .ticks,html[data-s] .sl,html[data-s] .claw,html[data-s] .card::after,html[data-s] .bar::after,html[data-s] .bar i::after,html[data-s] .sec::after{display:none!important}
+html[data-s] *{text-shadow:none!important;animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-s] .card,html[data-s] .themebar,html[data-s] .psi>div,html[data-s] .grid>div,html[data-s] .wxt>div,html[data-s] .pit,html[data-s] #mb,html[data-s] #mset,html[data-s] #mplayer,html[data-s] #nav,html[data-s] .sp-t>div{background:#fff!important;border:2px solid #000!important;box-shadow:none!important;color:#000}
+html[data-s] .hero{box-shadow:none!important;background:#000}html[data-s] .hero::before{display:none}
+html[data-s] .in,html[data-s] .stage,html[data-s] .tbox,html[data-s] #vz,html[data-s] .pf{background:#f0f0f0!important;border-color:#000!important;box-shadow:none!important}
+html[data-s] input{background:#fff!important;color:#000!important;border:2px solid #000!important;font-size:16px}
+html[data-s] h1,html[data-s] h2,html[data-s] .big,html[data-s] .themebar b,html[data-s] .tag,html[data-s] .tcap{color:#000!important}
+html[data-s] .tag small,html[data-s] .tcap small{color:#222!important}
+html[data-s][data-t] h1.logo{background-image:linear-gradient(#000,#000)!important}
+html[data-s][data-t] h1.logo b{background-image:linear-gradient(var(--g),var(--g))!important}
+html[data-s] h2::before{background:#000!important;color:#fff!important;box-shadow:none!important}
+html[data-s] .sub,html[data-s] .mu,html[data-s] th,html[data-s] small,html[data-s] .mt small,html[data-s] .opt b{color:#1a1a1a!important}
+html[data-s] .mu,html[data-s] .sub{font-size:14px}html[data-s] td,html[data-s] th{font-size:15px;border-color:#000!important}
+html[data-s] .it,html[data-s] .bd,html[data-s] .ckr{border-color:#777!important}
+html[data-s] .al{color:#c00000}
+html[data-s] button,html[data-s] .mb-btn,html[data-s] .tb.on,html[data-s] .chip.tx.on,html[data-s] .nv.on{background:#000!important;color:#fff!important;box-shadow:none!important;border:2px solid #000!important}
+html[data-s] button.g,html[data-s] .tb,html[data-s] .chip.tx,html[data-s] .nv,html[data-s] .seg button{background:#fff!important;color:#000!important;border:2px solid #000!important;outline:none!important;box-shadow:none!important}
+html[data-s] .nv.on span{filter:none}html[data-s] .nv span{filter:none}
+html[data-s] .bar{background:#ddd!important;border:2px solid #000!important;height:20px}
+html[data-s] .bar i{box-shadow:none!important;background:var(--c,var(--g))!important}
+html[data-s] .ckr .bx{border-color:#000;background:#fff}html[data-s] .ckr.on .bx{background:#000;color:#fff}
+html[data-s] .lt{border-color:#000}
+html[data-s] #spd{background:#fff!important}
+html[data-s] #sp-v{color:#000!important}
+html[data-s] .card:hover{box-shadow:none!important}
 </style></head><body>
 <div id="snow"></div><div class="stripes"></div><div class="top"><h1 class="logo">PCX<b>160</b></h1><button class="tb" id="mode" style="margin-left:auto">☀ Showroom</button></div>
 
@@ -716,8 +744,9 @@ const PG=['home','show','snd','parts','garage','spots','game'];let cur='home';
 function go(p){cur=p;PG.forEach(k=>$('p-'+k).classList.toggle('on',k===p));{const NM={snd:'show',parts:'show'}[p]||p;document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.p===NM))}scrollTo(0,0);
  if(p==='show')rdr();if(p==='garage'){ach();card()}if(p==='parts')rp();if(p==='spots')rs();if(p==='snd')vzloop();if(p==='game'){dgDraw(0,0);whDraw()}if(p==='spots')setTimeout(lmInit,30);tour()}
 document.querySelectorAll('.nv').forEach(b=>b.onclick=()=>go(b.dataset.p));
-function setM(m){document.documentElement.dataset.m=m;$('mode').textContent=m==='show'?'🌙 Midnight':'☀ Showroom';try{localStorage.setItem('pcx-m',m)}catch(e){}}
-$('mode').onclick=()=>setM(document.documentElement.dataset.m==='show'?'night':'show');
+let cm='night';
+function setM(m){cm=m;const d=document.documentElement;d.dataset.m=m==='sun'?'show':m;if(m==='sun')d.dataset.s='1';else delete d.dataset.s;$('mode').textContent={night:'☀ Showroom',show:'🔆 กลางแดด',sun:'🌙 Midnight'}[m]||'☀ Showroom';try{localStorage.setItem('pcx-m',m)}catch(e){}}
+$('mode').onclick=()=>setM({night:'show',show:'sun',sun:'night'}[cm]||'night');
 let sm='night';try{sm=localStorage.getItem('pcx-m')||sm}catch(e){}setM(sm);
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
